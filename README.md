@@ -1,13 +1,13 @@
 # micaeltoscano.github.io
 
-Site profissional do Micael Toscano: página inicial, trajetória, 9 passeios de projetos e um chat de IA que responde sobre ele.
+Site profissional do Micael Toscano: página inicial, 9 passeios de projetos e um chat de IA que responde sobre ele.
 
 Endereço: https://micaeltoscano.github.io/
 
 ## Como está organizado
 
 - `base/`: gera o site. `npm install && npm run build` cria `base/site/` (não vai para o git). `npm run ver` abre localmente.
-  - `base/src/inicio.mjs` e `base/src/trajetoria.mjs`: as duas páginas próprias.
+  - `base/src/inicio.mjs`: a página inicial.
   - `base/src/chat.js` e `base/src/chat.css`: a tela do chat.
   - `base/tours.mjs` e `prototipo/`: os passeios dos projetos.
 - `api/principal.py`: o servidor do chat (AWS Lambda). Testes em `api/test_principal.py`.

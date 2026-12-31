@@ -11,7 +11,6 @@ button{font-family:inherit}
 /* Layout desktop: cabe inteiro em 1440x780 (e 1280x720) sem rolar a página */
 .pagina{
   height:100vh;
-  max-width:1680px;
   margin:0 auto;
   padding:16px 24px 18px;
   display:flex;
@@ -101,7 +100,7 @@ button{font-family:inherit}
 
 /* Painel esquerdo: stats.md */
 .perfil{
-  width:clamp(330px,28vw,420px);
+  width:480px;
   flex-shrink:0;
   min-height:0;
   background:#121829;
@@ -110,6 +109,7 @@ button{font-family:inherit}
   padding:16px 18px;
   display:flex;
   flex-direction:column;
+  justify-content:space-between;
   gap:10px;
   overflow:hidden;
 }
@@ -132,7 +132,7 @@ button{font-family:inherit}
   margin:0;
   font-family:'Pixelify Sans',sans-serif;
   font-weight:700;
-  font-size:clamp(30px,2.5vw,38px);
+  font-size:34px;
   line-height:1.05;
   letter-spacing:1px;
   color:#F4F6FC;
@@ -159,8 +159,8 @@ button{font-family:inherit}
 }
 .avatar-m{
   position:relative;
-  width:clamp(108px,9vw,132px);
-  min-height:clamp(118px,10vw,146px);
+  width:116px;
+  min-height:128px;
   flex-shrink:0;
   background:#0E1322;
   border:2px solid #2A3552;
@@ -176,7 +176,7 @@ button{font-family:inherit}
 .avatar-m span{
   font-family:'Pixelify Sans',sans-serif;
   font-weight:700;
-  font-size:clamp(68px,6vw,88px);
+  font-size:76px;
   line-height:1;
   color:#F4F6FC;
   text-shadow:3px 3px 0 #3D52A8;
@@ -281,10 +281,10 @@ button{font-family:inherit}
 .atributos{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  grid-auto-rows:minmax(0,1fr);
+  grid-auto-rows:auto;
+  align-content:start;
   gap:8px;
-  flex:1;
-  min-height:0;
+  flex:none;
 }
 .attr{
   background:#0E1322;
@@ -294,8 +294,7 @@ button{font-family:inherit}
   display:flex;
   flex-direction:column;
   gap:2px;
-  justify-content:center;
-  min-height:0;
+  justify-content:flex-start;
   overflow:hidden;
   transition:border-color .2s ease;
 }
@@ -323,6 +322,8 @@ button{font-family:inherit}
   line-height:1.35;
   color:#A8B0C9;
 }
+.attr-stack span,.rodape-perfil span{white-space:nowrap}
+.attr-stack span:not(:last-child)::after,.rodape-perfil span:not(:last-child)::after{content:" ·"}
 .c-int{color:#8FA5FF}
 .c-eng{color:#FF8A7A}
 .c-data{color:#7FD6B2}
@@ -369,7 +370,7 @@ button{font-family:inherit}
   gap:10px;
 }
 .ltile{
-  height:74px;
+  height:96px;
   border:1px solid #2A3552;
   border-radius:10px;
   background:#0E1322;
@@ -383,7 +384,8 @@ button{font-family:inherit}
   transition:transform .2s ease,border-color .2s ease;
 }
 .ltile:hover{transform:translateY(-2px);border-color:#5B7CFF;color:#F4F6FC}
-.ltile-nome{font-size:13px;font-weight:600;line-height:1.1}
+.ltile svg{width:28px;height:28px}
+.ltile-nome{font-size:15px;font-weight:600;line-height:1.1}
 .ltile-sub{font-family:'JetBrains Mono',monospace;font-size:12px;color:#A8B0C9;line-height:1.1}
 
 .conversar{
@@ -434,7 +436,7 @@ button{font-family:inherit}
 
 /* Painel agora.log */
 .agora-painel{
-  width:clamp(250px,22vw,360px);
+  width:262px;
   flex-shrink:0;
 }
 .log-lista{
@@ -481,7 +483,7 @@ button{font-family:inherit}
   margin:0;
   font-family:'Pixelify Sans',sans-serif;
   font-weight:700;
-  font-size:clamp(24px,2.1vw,30px);
+  font-size:27px;
   line-height:1;
   letter-spacing:2px;
   padding-bottom:3px;
@@ -536,6 +538,10 @@ button{font-family:inherit}
   scrollbar-color:#2A3552 #0A0D16;
   scrollbar-width:thin;
 }
+.carrossel.tem-mais{
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);
+  mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);
+}
 .carrossel::-webkit-scrollbar{height:8px}
 .carrossel::-webkit-scrollbar-track{background:#0A0D16;border-radius:999px}
 .carrossel::-webkit-scrollbar-thumb{background:#2A3552;border-radius:999px}
@@ -543,7 +549,7 @@ button{font-family:inherit}
 
 /* Cartões ESCUROS */
 .pcard{
-  width:clamp(268px,20vw,310px);
+  width:272px;
   flex-shrink:0;
   height:100%;
   scroll-snap-align:start;
@@ -562,7 +568,7 @@ button{font-family:inherit}
   transform:translateY(-2px);
 }
 .pcard-destaque{
-  width:clamp(390px,31vw,470px);
+  width:404px;
   background:#141C33;
   border:2px solid #5B7CFF;
 }
@@ -581,9 +587,8 @@ button{font-family:inherit}
 .pcard-destaque .pcard-num{color:#7FD6B2}
 
 .arte{
-  flex:1;
+  flex:1 1 auto;
   min-height:110px;
-  max-height:185px;
   border-radius:10px;
   background:#0E1322;
   border:1px solid #202944;
@@ -596,6 +601,7 @@ button{font-family:inherit}
 .arte svg{
   width:100%;
   height:100%;
+  max-height:230px;
   display:block;
 }
 
@@ -616,8 +622,8 @@ button{font-family:inherit}
   font-size:13.5px;
   line-height:1.42;
   color:#C5CBE0;
-  flex:1;
-  overflow:hidden;
+  flex:none;
+  min-height:calc(1.42em * 5);
 }
 .pcard-acoes{
   display:flex;
@@ -687,22 +693,22 @@ svg *{transform-box:fill-box}
 .cauda{animation:cauda 5.5s ease-in-out infinite}
 @keyframes cauda{50%{opacity:0.25}}
 
-/* Ajuste fino para telas de menor altura como 1280x720 */
-@media (min-width:1100px) and (max-height:750px){
-  .pagina{padding:12px 20px 14px;gap:10px}
-  .perfil{padding:12px 15px;gap:7px}
-  .nome{font-size:34px}
-  .avatar-m{width:96px;min-height:112px}
-  .avatar-m span{font-size:62px}
-  .mini-card{padding:6px 9px}
-  .mini-v{font-size:15px}
-  .bio{font-size:12.5px;line-height:1.35}
-  .attr{padding:6px 9px}
-  .attr-sigla{font-size:18px}
-  .attr-stack{font-size:12px;line-height:1.25}
-  .painel{padding:11px 14px;gap:8px}
-  .ltile{height:64px}
-  .pcard{padding:12px;gap:8px}
+/* Desenho compacto: usado quando a área útil (já descontada a escala) tem menos de 750px de altura */
+@media (min-width:1100px){
+  html.compacto .pagina{padding:12px 20px 14px;gap:10px}
+  html.compacto .perfil{padding:12px 15px;gap:7px}
+  html.compacto .nome{font-size:34px}
+  html.compacto .avatar-m{width:96px;min-height:112px}
+  html.compacto .avatar-m span{font-size:62px}
+  html.compacto .mini-card{padding:6px 9px}
+  html.compacto .mini-v{font-size:15px}
+  html.compacto .bio{font-size:12.5px;line-height:1.35}
+  html.compacto .attr{padding:6px 9px}
+  html.compacto .attr-sigla{font-size:18px}
+  html.compacto .attr-stack{font-size:12px;line-height:1.25}
+  html.compacto .painel{padding:11px 14px;gap:8px}
+  html.compacto .ltile{height:84px}
+  html.compacto .pcard{padding:12px;gap:8px}
 }
 
 /* Responsivo: abaixo de 1100px vira coluna normal com rolagem vertical */
@@ -813,4 +819,14 @@ svg *{transform-box:fill-box}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+@media (min-width:1100px){
+  .pagina{zoom:var(--z,1);height:calc(100vh / var(--z,1))}
+}
+
+@media (min-width:1100px) and (max-width:1279px){
+  .perfil{width:420px}
+}
+
+html.estreito .conversar-tit{display:none}
 `;
