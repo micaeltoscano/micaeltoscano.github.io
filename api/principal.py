@@ -37,6 +37,10 @@ MSG_NAO_ENCONTREI = (
     "Não encontrei isso nos documentos do Micael. "
     f"Você pode escrever para {EMAIL_PUBLICO}."
 )
+MSG_NAO_ENCONTREI_EN = (
+    "I couldn't find that in Micael's documents. "
+    f"You can email {EMAIL_PUBLICO}."
+)
 MSG_LIMITE = (
     "O chat atingiu o limite de uso por agora. "
     f"Tente mais tarde ou escreva para {EMAIL_PUBLICO}."
@@ -208,12 +212,12 @@ _RE_MATRICULA = re.compile(
 )
 
 
-def limpar(texto: str) -> str:
+def limpar(texto: str, msg_nao_encontrei: str = MSG_NAO_ENCONTREI) -> str:
     """Remove dados pessoais da resposta da IA antes de devolvê-la."""
     if not isinstance(texto, str):
         return ""
     if _contem_termo_bloqueado(texto):
-        return MSG_NAO_ENCONTREI
+        return msg_nao_encontrei
 
     def _filtrar_email(match: re.Match[str]) -> str:
         email = match.group(0)
@@ -257,49 +261,53 @@ def _decodificar_corpo(event: dict[str, Any]) -> tuple[bytes | None, dict[str, A
 
 def _validar_requisicao_pergunta(
     dados: bytes,
-) -> tuple[str | None, list[dict[str, str]] | None, dict[str, Any] | None]:
+) -> tuple[str | None, list[dict[str, str]] | None, str, dict[str, Any] | None]:
     try:
         payload = json.loads(dados.decode("utf-8"))
     except Exception:
-        return None, None, _resposta_json(400, {"erro": "JSON inválido."})
+        return None, None, "pt", _resposta_json(400, {"erro": "JSON inválido."})
 
     if not isinstance(payload, dict):
-        return None, None, _resposta_json(400, {"erro": "O corpo deve ser um objeto JSON."})
+        return None, None, "pt", _resposta_json(400, {"erro": "O corpo deve ser um objeto JSON."})
 
     pergunta = payload.get("pergunta")
     if not isinstance(pergunta, str):
-        return None, None, _resposta_json(400, {"erro": "A pergunta deve ser um texto."})
+        return None, None, "pt", _resposta_json(400, {"erro": "A pergunta deve ser um texto."})
     pergunta_limpa = pergunta.strip()
     if not pergunta_limpa:
-        return None, None, _resposta_json(400, {"erro": "A pergunta não pode ficar vazia."})
+        return None, None, "pt", _resposta_json(400, {"erro": "A pergunta não pode ficar vazia."})
     if len(pergunta_limpa) > TAMANHO_MAX_PERGUNTA or len(pergunta) > TAMANHO_MAX_PERGUNTA:
-        return None, None, _resposta_json(400, {"erro": "A pergunta pode ter até 500 caracteres."})
+        return None, None, "pt", _resposta_json(400, {"erro": "A pergunta pode ter até 500 caracteres."})
 
     historico_bruto = payload.get("historico", [])
     if historico_bruto is None:
         historico_bruto = []
     if not isinstance(historico_bruto, list):
-        return None, None, _resposta_json(400, {"erro": "O histórico deve ser uma lista."})
+        return None, None, "pt", _resposta_json(400, {"erro": "O histórico deve ser uma lista."})
     if len(historico_bruto) > MAX_ITENS_HISTORICO:
-        return None, None, _resposta_json(400, {"erro": "O histórico pode ter até 6 mensagens."})
+        return None, None, "pt", _resposta_json(400, {"erro": "O histórico pode ter até 6 mensagens."})
 
     historico: list[dict[str, str]] = []
     for item in historico_bruto:
         if not isinstance(item, dict):
-            return None, None, _resposta_json(400, {"erro": "Item de histórico inválido."})
+            return None, None, "pt", _resposta_json(400, {"erro": "Item de histórico inválido."})
         papel = item.get("papel")
         texto = item.get("texto")
         if papel not in ("usuario", "assistente"):
-            return None, None, _resposta_json(400, {"erro": "Papel inválido no histórico."})
+            return None, None, "pt", _resposta_json(400, {"erro": "Papel inválido no histórico."})
         if not isinstance(texto, str) or len(texto) > TAMANHO_MAX_MSG_HISTORICO:
             return (
                 None,
                 None,
+                "pt",
                 _resposta_json(400, {"erro": "Cada mensagem do histórico pode ter até 1000 caracteres."}),
             )
         historico.append({"papel": papel, "texto": texto})
 
-    return pergunta_limpa, historico, None
+    idioma_bruto = payload.get("idioma")
+    idioma = idioma_bruto if isinstance(idioma_bruto, str) and idioma_bruto in ("pt", "en") else "pt"
+
+    return pergunta_limpa, historico, idioma, None
 
 
 def _obter_indice(balde: str) -> dict[str, Any] | None:
@@ -615,11 +623,15 @@ def _chamar_converse(
     historico: list[dict[str, str]],
     trechos: list[dict[str, Any]],
     pergunta: str,
+    idioma: str = "pt",
 ) -> tuple[str, int]:
     mensagens = _montar_mensagens(historico, trechos, pergunta)
+    texto_sistema = INSTRUCAO_SISTEMA + "\nData de hoje: " + _agora_fortaleza()[0].strftime("%d/%m/%Y") + "."
+    if idioma == "en":
+        texto_sistema += "\nIdioma da resposta: inglês. Responda sempre em inglês (English), mesmo que os trechos estejam em português."
     resp = _cliente_bedrock().converse(
         modelId=MODELO_CONVERSE,
-        system=[{"text": INSTRUCAO_SISTEMA + "\nData de hoje: " + _agora_fortaleza()[0].strftime("%d/%m/%Y") + "."}],
+        system=[{"text": texto_sistema}],
         messages=mensagens,
         inferenceConfig={"temperature": 0.2, "maxTokens": 400},
     )
@@ -668,10 +680,12 @@ def _tratar_perguntas(event: dict[str, Any], cfg: dict[str, Any]) -> dict[str, A
         print("pergunta invalida corpo")
         return erro or _resposta_json(400, {"erro": "Requisição inválida."})
 
-    pergunta, historico, erro_val = _validar_requisicao_pergunta(dados)
+    pergunta, historico, idioma, erro_val = _validar_requisicao_pergunta(dados)
     if erro_val is not None or pergunta is None or historico is None:
         print("pergunta invalida 400")
         return erro_val or _resposta_json(400, {"erro": "Requisição inválida."})
+
+    msg_nao_encontrei = MSG_NAO_ENCONTREI_EN if idioma == "en" else MSG_NAO_ENCONTREI
 
     http = event.get("requestContext", {}).get("http", {})
     ip = str(http.get("sourceIp", "") or "desconhecido")
@@ -691,16 +705,16 @@ def _tratar_perguntas(event: dict[str, Any], cfg: dict[str, Any]) -> dict[str, A
             print("pergunta ok 200 sem trechos")
             return _resposta_json(
                 200,
-                {"resposta": MSG_NAO_ENCONTREI, "fontes": [], "encontrou": False},
+                {"resposta": msg_nao_encontrei, "fontes": [], "encontrou": False},
             )
 
-        texto_bruto, custo_nova = _chamar_converse(historico, trechos, pergunta)
+        texto_bruto, custo_nova = _chamar_converse(historico, trechos, pergunta, idioma=idioma)
         custo_real_micro += custo_nova
     finally:
         if chave_gasto and reserva_micro:
             _ajustar_gasto(cfg, chave_gasto, custo_real_micro - reserva_micro)
 
-    resposta_limpa = limpar(texto_bruto).strip() or MSG_NAO_ENCONTREI
+    resposta_limpa = limpar(texto_bruto, msg_nao_encontrei).strip() or msg_nao_encontrei
     encontrou = bool(resposta_limpa) and not _resposta_indica_nao_encontrei(resposta_limpa)
     fontes = _fontes_unicas(trechos) if encontrou else []
 

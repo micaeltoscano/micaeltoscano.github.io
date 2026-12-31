@@ -251,6 +251,7 @@
           body: JSON.stringify({
             pergunta: pergunta,
             historico: historicoEnvio,
+            idioma: EN ? 'en' : 'pt',
           }),
         },
         TIMEOUT_PERGUNTA_MS

@@ -542,4 +542,80 @@ def test_instrucao_sistema_regras_chave() -> None:
 def test_citar_nao_encontrei_entre_aspas_conta_como_encontrado() -> None:
     assert principal._resposta_indica_nao_encontrei("Não encontrei isso nos documentos do Micael.")
     assert principal._resposta_indica_nao_encontrei("I couldn't find that in Micael's documents.")
+    assert principal._resposta_indica_nao_encontrei(principal.MSG_NAO_ENCONTREI_EN)
     assert not principal._resposta_indica_nao_encontrei('A avaliação teve 10 de 10 "não encontrei" corretos.')
+
+
+@pytest.mark.parametrize(
+    ("payload", "esperado"),
+    [
+        ({"pergunta": "oi"}, "pt"),
+        ({"pergunta": "hi", "idioma": "en"}, "en"),
+        ({"pergunta": "oi", "idioma": "pt"}, "pt"),
+        ({"pergunta": "oi", "idioma": "fr"}, "pt"),
+        ({"pergunta": "oi", "idioma": 3}, "pt"),
+        ({"pergunta": "oi", "idioma": None}, "pt"),
+    ],
+)
+def test_validar_idioma(payload: dict[str, Any], esperado: str) -> None:
+    dados = json.dumps(payload).encode("utf-8")
+    pergunta, historico, idioma, erro = principal._validar_requisicao_pergunta(dados)
+    assert erro is None
+    assert pergunta == payload["pergunta"]
+    assert historico == []
+    assert idioma == esperado
+
+
+def test_converse_system_idioma_en_e_pt(ambiente: dict[str, Any]) -> None:
+    _gravar_indice(ambiente["s3"], _indice_exemplo())
+    linha_en = "Idioma da resposta: inglês. Responda sempre em inglês (English), mesmo que os trechos estejam em português."
+
+    resp_en = principal.handler(
+        _evento("POST", "/perguntas", {"pergunta": "Where does Micael study at UFPB?", "idioma": "en"}),
+        None,
+    )
+    assert resp_en["statusCode"] == 200
+    system_en = ambiente["bedrock"].chamadas_converse[-1]["system"][0]["text"]
+    assert linha_en in system_en
+
+    resp_pt = principal.handler(
+        _evento("POST", "/perguntas", {"pergunta": "Onde o Micael estuda na UFPB?", "idioma": "pt"}),
+        None,
+    )
+    assert resp_pt["statusCode"] == 200
+    system_pt = ambiente["bedrock"].chamadas_converse[-1]["system"][0]["text"]
+    assert linha_en not in system_pt
+
+
+def test_sem_acerto_em_ingles_retorna_msg_en(ambiente: dict[str, Any]) -> None:
+    _gravar_indice(ambiente["s3"], _indice_exemplo(com_vetores=False))
+    resp = principal.handler(
+        _evento("POST", "/perguntas", {"pergunta": "xyzqwerty astronaut", "idioma": "en"}),
+        None,
+    )
+    assert resp["statusCode"] == 200
+    corpo = json.loads(resp["body"])
+    assert corpo["encontrou"] is False
+    assert corpo["fontes"] == []
+    assert corpo["resposta"] == principal.MSG_NAO_ENCONTREI_EN
+    assert corpo["resposta"].startswith("I couldn't find")
+    assert principal.EMAIL_PUBLICO in corpo["resposta"]
+    assert len(ambiente["bedrock"].chamadas_converse) == 0
+
+
+def test_bloqueado_em_ingles_retorna_msg_en(ambiente: dict[str, Any]) -> None:
+    _gravar_indice(ambiente["s3"], _indice_exemplo())
+    termo = "Projeto Sigiloso Exemplo"
+    import hashlib
+    monkeypatch_hash = hashlib.sha256("projeto sigiloso exemplo".encode()).hexdigest()
+    ambiente["monkeypatch"].setattr(principal, "HASHES_BLOQUEADOS", frozenset({monkeypatch_hash}))
+    ambiente["bedrock"].resposta_texto = f"He worked on {termo}."
+    resp = principal.handler(
+        _evento("POST", "/perguntas", {"pergunta": "UFPB", "idioma": "en"}),
+        None,
+    )
+    assert resp["statusCode"] == 200
+    corpo = json.loads(resp["body"])
+    assert corpo["resposta"] == principal.MSG_NAO_ENCONTREI_EN
+    assert corpo["encontrou"] is False
+    assert corpo["fontes"] == []
