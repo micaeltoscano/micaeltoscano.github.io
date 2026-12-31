@@ -171,6 +171,8 @@ button{font-family:inherit}
   align-items:center;
   justify-content:center;
 }
+.avatar-foto{padding:0;overflow:hidden}
+.avatar-foto img{display:block;width:100%;height:100%;object-fit:cover}
 .avatar-m span{
   font-family:'Pixelify Sans',sans-serif;
   font-weight:700;

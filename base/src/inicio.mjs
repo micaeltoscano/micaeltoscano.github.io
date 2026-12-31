@@ -325,7 +325,7 @@ const scriptCarrossel = `
 })();
 `;
 
-export const inicio = ({ api = '' } = {}) => `<!DOCTYPE html>
+export const inicio = ({ api = '', foto = false } = {}) => `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 ${cabeca({
@@ -360,7 +360,7 @@ ${cenaCss}</style>
       <div class="divisor" aria-hidden="true"></div>
 
       <div class="heroi-perfil">
-        <div class="avatar-m" aria-label="Inicial M"><span aria-hidden="true">M</span></div>
+        ${foto ? `<div class="avatar-m avatar-foto"><img src="foto.jpg" alt="Foto de Micael Toscano" width="160" height="200"></div>` : `<div class="avatar-m" aria-label="Inicial M"><span aria-hidden="true">M</span></div>`}
         <div class="status-col">
           <div class="selo-aberto"><span class="ponto-verde" aria-hidden="true"></span>Aberto a estágio e vaga júnior</div>
           <div class="mini-card">
