@@ -101,7 +101,7 @@ button{font-family:inherit}
 
 /* Painel esquerdo: stats.md */
 .perfil{
-  width:clamp(330px,28vw,420px);
+  width:clamp(330px,33vw,500px);
   flex-shrink:0;
   min-height:0;
   background:#121829;
@@ -812,5 +812,9 @@ svg *{transform-box:fill-box}
 
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+@media (min-width:1100px) and (max-width:1279px){
+  .conversar-tit{display:none}
 }
 `;
