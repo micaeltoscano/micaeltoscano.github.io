@@ -300,7 +300,6 @@ const scriptCarrossel = `
     var max = Math.max(0, trilha.scrollWidth - trilha.clientWidth);
     prev.disabled = trilha.scrollLeft <= 2;
     next.disabled = trilha.scrollLeft >= max - 2;
-    trilha.classList.toggle('tem-mais', !next.disabled);
     var tl = trilha.getBoundingClientRect().left;
     var tr = trilha.getBoundingClientRect().right;
     var pri = total, ult = 1;
@@ -335,7 +334,6 @@ ${cabeca({
   caminho: '',
   api,
 })}
-<script>(function(){var r=document.documentElement;function f(){var w=innerWidth,h=innerHeight,z=w<1100?1:Math.max(1,Math.min(w/1280,h/720,2.4));r.style.setProperty('--z',z);r.classList.toggle('compacto',w>=1100&&h/z<750);var m=document.querySelector('.conversar-mail');r.classList.remove('estreito');if(m&&w>=1100&&m.scrollWidth>m.clientWidth+1)r.classList.add('estreito')}f();addEventListener('resize',f);addEventListener('DOMContentLoaded',f);document.fonts&&document.fonts.ready.then(f)})()</script>
 <style>${inicioCss}
 ${cenaCss}</style>
 </head>
@@ -387,23 +385,23 @@ ${cenaCss}</style>
       <div class="atributos">
         <div class="attr">
           <div class="attr-topo"><span class="attr-sigla c-int">INT</span><span class="attr-nome">IA Aplicada</span></div>
-          <div class="attr-stack"><span>LangGraph</span> <span>LangChain</span> <span>Ollama</span></div>
+          <div class="attr-stack">LangGraph · LangChain · Ollama</div>
         </div>
         <div class="attr">
           <div class="attr-topo"><span class="attr-sigla c-eng">ENG</span><span class="attr-nome">Software</span></div>
-          <div class="attr-stack"><span>Python</span> <span>FastAPI</span> <span>TypeScript</span> <span>React</span></div>
+          <div class="attr-stack">Python · FastAPI · TypeScript · React</div>
         </div>
         <div class="attr">
           <div class="attr-topo"><span class="attr-sigla c-data">DATA</span><span class="attr-nome">Dados &amp; ML</span></div>
-          <div class="attr-stack"><span>Pandas</span> <span>Scikit-learn</span> <span>Keras</span> <span>Neo4j</span></div>
+          <div class="attr-stack">Pandas · Scikit-learn · Keras · Neo4j</div>
         </div>
         <div class="attr">
           <div class="attr-topo"><span class="attr-sigla c-sys">SYS</span><span class="attr-nome">Sistemas</span></div>
-          <div class="attr-stack"><span>PostgreSQL</span> <span>Redis</span> <span>Celery</span> <span>Docker</span> <span>AWS</span></div>
+          <div class="attr-stack">PostgreSQL · Redis · Celery · Docker · AWS</div>
         </div>
       </div>
 
-      <div class="rodape-perfil"><span>PT nativo</span> <span>EN avançado</span> <span>Remoto ou João Pessoa</span></div>
+      <div class="rodape-perfil">PT nativo · EN avançado · Remoto ou João Pessoa</div>
     </section>
 
     <div class="direita">
