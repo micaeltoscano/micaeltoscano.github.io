@@ -1,194 +1,330 @@
 // Página inicial do site: exporta inicio({ api }) retornando o HTML completo.
 import { cabeca, botaoChat, rodape, EMAIL, LINKS } from './comum.mjs';
-import { diario, cenaCss } from '../cena.mjs';
 import { inicioCss } from './inicio.css.mjs';
 
 const URL_DIARIO_SITE = 'https://micaeltoscano.github.io/diario-aberto/';
 
-const arteConecta = () => `<svg role="img" aria-label="Mensagens saindo do cidadão para triagem, classificação e busca" viewBox="0 0 288 164" font-family="JetBrains Mono, monospace">
-<g stroke="#3D52A8" stroke-width="2" stroke-dasharray="4 4">
-  <path d="M54 82 H122"/>
-  <path d="M166 82 L234 32"/>
-  <path d="M166 82 H234"/>
-  <path d="M166 82 L234 132"/>
-</g>
-<rect x="24" y="67" width="30" height="30" rx="4" fill="#1E2754" stroke="#7FD6B2" stroke-width="2"/>
-<rect x="31" y="74" width="16" height="12" rx="2" fill="none" stroke="#7FD6B2" stroke-width="1.5"/>
-<path d="M34 86 L34 90 L38 86" fill="none" stroke="#7FD6B2" stroke-width="1.5"/>
-<rect x="122" y="64" width="44" height="36" rx="6" fill="#5B7CFF"/>
-<path d="M132 100 L132 110 L142 100 Z" fill="#5B7CFF"/>
-<circle cx="134" cy="82" r="2.5" fill="#0A0D16"/>
-<circle cx="144" cy="82" r="2.5" fill="#0A0D16"/>
-<circle cx="154" cy="82" r="2.5" fill="#0A0D16"/>
-<rect x="234" y="17" width="30" height="30" rx="4" fill="#1E2754" stroke="#7D97FF" stroke-width="2"/>
-<rect x="234" y="67" width="30" height="30" rx="4" fill="#1E2754" stroke="#7D97FF" stroke-width="2"/>
-<rect x="234" y="117" width="30" height="30" rx="4" fill="#1E2754" stroke="#7D97FF" stroke-width="2"/>
-<g fill="#7D97FF">
-  <rect x="244" y="27" width="10" height="2"/>
-  <rect x="244" y="31" width="6" height="2"/>
-  <rect x="243" y="77" width="4" height="10"/>
-  <rect x="249" y="80" width="4" height="7"/>
-  <rect x="255" y="74" width="4" height="13"/>
-  <circle cx="249" cy="132" r="5" fill="none" stroke="#7D97FF" stroke-width="2"/>
-</g>
-<rect class="pkA" x="51" y="79" width="6" height="6" fill="#7FD6B2"/>
-<g font-size="12" fill="#A8B0C9" text-anchor="middle">
-  <text x="39" y="116">ZAP</text>
-  <text x="249" y="60">TRI</text>
-  <text x="249" y="110">CLS</text>
-  <text x="249" y="160">MAPA</text>
-</g>
+const arteDiario = () => `<svg class="cn" role="img" aria-label="Uma pergunta, o diário sendo lido e a resposta com data e página" viewBox="18 40 394 112">
+<path d="M31 70h76v34h-58l-8 9v-9h-10z" fill="#182036" stroke="#5B7CFF"/><path d="M47.2 90.8V85.1H51.8V82H45.9V86.4H42.6V80.6H44.9V78.4H52.8V80.6H55.1V86.4H52.8V88.6H50.5V90.8ZM47.2 95.3V91.8H50.5V95.3Z" fill="#5B7CFF"/><rect x="61" y="80" width="36" height="5" fill="#8AA2FF"/><rect x="61" y="90" width="24" height="5" fill="#8AA2FF"/><path class="cn-fluxo" d="M114 88H146" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/><path class="cn-fluxo" d="M250 96H280" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/><rect x="164" y="48" width="80" height="88" fill="#141C33" stroke="#2A3552"/><rect x="159" y="51" width="80" height="88" fill="#141C33" stroke="#2A3552"/><rect x="154" y="54" width="80" height="88" fill="#E9ECF5"/><rect x="162" y="61" width="64" height="7" fill="#14182B"/><rect x="162" y="75" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="75" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="84" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="84" width="26" height="4" fill="#A9B2C9"/><rect x="162" y="93" width="26" height="4" fill="#A9B2C9"/><rect x="196" y="93" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="102" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="102" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="111" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="111" width="22" height="4" fill="#A9B2C9"/><rect x="162" y="120" width="22" height="4" fill="#A9B2C9"/><rect x="196" y="120" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="129" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="129" width="30" height="4" fill="#A9B2C9"/><rect class="cn-achado" x="193" y="99" width="37" height="16" fill="#FFC857"/><rect x="196" y="102" width="30" height="4" fill="#14182B"/><rect x="196" y="108.5" width="22" height="4" fill="#14182B"/><rect class="cn-leitura" x="150" y="72" width="88" height="3" fill="#FF5A47"/><g class="cn-resposta"><rect x="288" y="58" width="112" height="76" rx="8" fill="#182036" stroke="#7BE0B5"/><rect x="299" y="70" width="88" height="5" fill="#C9D1E8"/><rect x="299" y="81" width="74" height="5" fill="#C9D1E8"/><rect x="299" y="92" width="52" height="5" fill="#C9D1E8"/><rect x="299" y="107" width="90" height="17" rx="4" fill="#FFC857"/><text x="344" y="119" font-size="10.5" fill="#0A0D16" letter-spacing="0" font-weight="700" text-anchor="middle">data + página</text></g>
 </svg>`;
 
-const arteVibe = () => `<svg role="img" aria-label="Círculos de gosto musical de um grupo se cruzando" viewBox="0 0 288 164" font-family="JetBrains Mono, monospace">
-<circle class="orb1" cx="118" cy="68" r="42" fill="rgba(91,124,255,0.12)" stroke="#7D97FF" stroke-width="2"/>
-<circle cx="170" cy="68" r="42" fill="rgba(255,90,71,0.12)" stroke="#FF8A7A" stroke-width="2"/>
-<circle cx="144" cy="110" r="42" fill="rgba(127,214,178,0.1)" stroke="#7FD6B2" stroke-width="2"/>
-<g fill="#F2C14E" shape-rendering="crispEdges">
-  <rect x="146" y="74" width="4" height="22"/>
-  <rect x="138" y="92" width="10" height="8"/>
-  <rect x="150" y="74" width="8" height="4"/>
-  <rect x="154" y="78" width="4" height="6"/>
+const arteConecta = () => `<svg class="cn" role="img" aria-label="Uma mensagem de cidadão vira um pedido com protocolo e aparece no mapa da prefeitura" viewBox="18 40 394 112">
+<path d="M31 66h76v40h-58l-8 9v-9h-10z" fill="#182036" stroke="#7BE0B5"/>
+<rect class="cn-e1" x="41" y="76" width="54" height="5" fill="#7BE0B5"/>
+<rect class="cn-e1" x="41" y="86" width="40" height="5" fill="#7BE0B5" style="animation-delay:0.3s"/>
+<rect class="cn-e1" x="41" y="96" width="26" height="4" fill="#3A4A7A" style="animation-delay:0.6s"/>
+<path class="cn-fluxo" d="M114 88H146" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="154" y="54" width="80" height="84" fill="#E9ECF5"/>
+<rect x="162" y="61" width="64" height="7" fill="#14182B"/>
+<rect x="162" y="77" width="7" height="7" fill="#A9B2C9"/>
+<g class="cn-e2">
+<rect x="162" y="77" width="7" height="7" fill="#5B7CFF"/><rect x="174" y="78.5" width="42" height="4" fill="#A9B2C9"/>
 </g>
-<g font-size="12" fill="#A8B0C9" text-anchor="middle">
-  <text x="64" y="42">P1</text>
-  <text x="224" y="42">P2</text>
-  <text x="144" y="160">P3</text>
+<rect x="162" y="88" width="7" height="7" fill="#A9B2C9"/>
+<g class="cn-e2" style="animation-delay:0.35s">
+<rect x="162" y="88" width="7" height="7" fill="#5B7CFF"/><rect x="174" y="89.5" width="34" height="4" fill="#A9B2C9"/>
 </g>
+<rect x="162" y="99" width="7" height="7" fill="#A9B2C9"/>
+<g class="cn-e2" style="animation-delay:0.7s">
+<rect x="162" y="99" width="7" height="7" fill="#5B7CFF"/><rect x="174" y="100.5" width="46" height="4" fill="#A9B2C9"/>
+</g>
+<g class="cn-e2" style="animation-delay:1.1s">
+<rect x="162" y="114" width="64" height="17" rx="4" fill="#FFC857"/><text x="194" y="126" font-size="10.5" fill="#0A0D16" text-anchor="middle" font-weight="700">protocolo</text>
+</g>
+<path class="cn-fluxo" d="M242 96H280" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="288" y="58" width="112" height="76" rx="8" fill="#182036" stroke="#2A3552"/>
+<rect x="296" y="66" width="28" height="18" rx="2" fill="#2A3552"/>
+<rect x="330" y="66" width="34" height="18" rx="2" fill="#2A3552"/>
+<rect x="370" y="66" width="22" height="18" rx="2" fill="#2A3552"/>
+<rect x="296" y="90" width="20" height="16" rx="2" fill="#2A3552"/>
+<rect x="322" y="90" width="30" height="16" rx="2" fill="#2A3552"/>
+<rect x="358" y="90" width="34" height="16" rx="2" fill="#2A3552"/>
+<rect x="296" y="112" width="34" height="14" rx="2" fill="#2A3552"/>
+<rect x="336" y="112" width="24" height="14" rx="2" fill="#2A3552"/>
+<rect x="366" y="112" width="26" height="14" rx="2" fill="#2A3552"/>
+<path class="cn-e3" style="animation-delay:0.00s" d="M306 68h9v3h3v6h-3v3h-3v3h-3v-3h-3v-3h-3v-6h3zM309 72v4h3v-4z" fill="#FF5A47" fill-rule="evenodd"/>
+<path class="cn-e3" style="animation-delay:0.45s" d="M371 91h9v3h3v6h-3v3h-3v3h-3v-3h-3v-3h-3v-6h3zM374 95v4h3v-4z" fill="#FFC857" fill-rule="evenodd"/>
+<path class="cn-e3" style="animation-delay:0.90s" d="M343 111h9v3h3v6h-3v3h-3v3h-3v-3h-3v-3h-3v-6h3zM346 115v4h3v-4z" fill="#7BE0B5" fill-rule="evenodd"/>
 </svg>`;
 
-const arteEnem = () => `<svg role="img" aria-label="Barras de distribuição de notas e curva ajustada" viewBox="0 0 288 164" font-family="JetBrains Mono, monospace">
-<g fill="#3D52A8" shape-rendering="crispEdges">
-  <rect x="24" y="132" width="13" height="8"/>
-  <rect x="39" y="128" width="13" height="12"/>
-  <rect x="54" y="120" width="13" height="20"/>
-  <rect x="69" y="108" width="13" height="32"/>
-  <rect x="84" y="92" width="13" height="48"/>
-  <rect x="99" y="72" width="13" height="68"/>
-  <rect x="114" y="54" width="13" height="86"/>
-  <rect x="129" y="40" width="13" height="100"/>
-  <rect x="144" y="36" width="13" height="104"/>
-  <rect x="159" y="46" width="13" height="94"/>
-  <rect x="174" y="64" width="13" height="76"/>
-  <rect x="189" y="84" width="13" height="56"/>
-  <rect x="204" y="102" width="13" height="38"/>
-  <rect x="219" y="118" width="13" height="22"/>
-  <rect x="234" y="126" width="13" height="14"/>
-  <rect x="249" y="132" width="13" height="8"/>
-</g>
-<polyline class="draw2" points="30,132 45,128 60,120 75,108 90,92 105,72 120,54 135,40 150,36 165,46 180,64 195,84 210,102 225,118 240,126 255,132" fill="none" stroke="#FF5A47" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M18 140 H270" stroke="#2A3552" stroke-width="2"/>
-<text x="18" y="24" font-size="12" fill="#A8B0C9">2019–2023</text>
-<text x="270" y="157" font-size="12" fill="#A8B0C9" text-anchor="end">71,08%</text>
+const arteVibe = () => `<svg class="cn" role="img" aria-label="Cinco pessoas com gostos diferentes entram num disco e saem numa playlist com um pouco de cada uma" viewBox="18 40 394 112">
+<rect x="37.4" y="55" width="4.8" height="4.8" fill="#5B7CFF"/><path d="M35 67.0v-2.4h2.4v-2.4h4.8v2.4h2.4v2.4z" fill="#5B7CFF"/><path class="cn-fluxo" d="M56 61H92L128 96H152" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/><rect x="37.4" y="73" width="4.8" height="4.8" fill="#FF5A47"/><path d="M35 85.0v-2.4h2.4v-2.4h4.8v2.4h2.4v2.4z" fill="#FF5A47"/><path class="cn-fluxo" d="M56 79H92L128 96H152" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/><rect x="37.4" y="91" width="4.8" height="4.8" fill="#FFC857"/><path d="M35 103.0v-2.4h2.4v-2.4h4.8v2.4h2.4v2.4z" fill="#FFC857"/><path class="cn-fluxo" d="M56 97H92L128 96H152" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/><rect x="37.4" y="109" width="4.8" height="4.8" fill="#7BE0B5"/><path d="M35 121.0v-2.4h2.4v-2.4h4.8v2.4h2.4v2.4z" fill="#7BE0B5"/><path class="cn-fluxo" d="M56 115H92L128 96H152" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/><rect x="37.4" y="127" width="4.8" height="4.8" fill="#C58BFF"/><path d="M35 139.0v-2.4h2.4v-2.4h4.8v2.4h2.4v2.4z" fill="#C58BFF"/><path class="cn-fluxo" d="M56 133H92L128 96H152" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/><circle cx="196" cy="96" r="40" fill="#05070D" stroke="#2A3552"/><circle cx="196" cy="96" r="34" fill="none" stroke="#1C2540"/><circle cx="196" cy="96" r="28" fill="none" stroke="#1C2540"/><circle cx="196" cy="96" r="22" fill="none" stroke="#1C2540"/><g class="cn-gira"><path d="M196 62A34 34 0 0 1 225 78" fill="none" stroke="#3A4A7A" stroke-width="3"/><path d="M196 130A34 34 0 0 1 167 114" fill="none" stroke="#3A4A7A" stroke-width="3"/><circle cx="196" cy="96" r="14" fill="#5B7CFF"/><rect x="194" y="84" width="4" height="6" fill="#E9ECF5"/></g><circle cx="196" cy="96" r="3" fill="#0A0D16"/><path class="cn-fluxo" d="M242 96H276" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/><g class="cn-surge" style="animation-delay:0.4s"><rect x="290" y="57" width="10" height="10" fill="#5B7CFF"/><rect x="308" y="59" width="84" height="6" fill="#3A4A7A"/></g><g class="cn-surge" style="animation-delay:1.1s"><rect x="290" y="74" width="10" height="10" fill="#FFC857"/><rect x="308" y="76" width="62" height="6" fill="#3A4A7A"/></g><g class="cn-surge" style="animation-delay:1.8s"><rect x="290" y="91" width="10" height="10" fill="#C58BFF"/><rect x="308" y="93" width="92" height="6" fill="#3A4A7A"/></g><g class="cn-surge" style="animation-delay:2.5s"><rect x="290" y="108" width="10" height="10" fill="#FF5A47"/><rect x="308" y="110" width="70" height="6" fill="#3A4A7A"/></g><g class="cn-surge" style="animation-delay:3.2s"><rect x="290" y="125" width="10" height="10" fill="#7BE0B5"/><rect x="308" y="127" width="54" height="6" fill="#3A4A7A"/></g>
 </svg>`;
 
-const arteMusica = () => `<svg role="img" aria-label="Letras e som virando oito medidas numéricas" viewBox="0 0 288 164" font-family="JetBrains Mono, monospace">
-<g fill="#7D97FF" shape-rendering="crispEdges">
-  <rect class="onda" x="26" y="70" width="12" height="24"/>
-  <rect class="onda" x="48" y="52" width="12" height="60" style="animation-delay:.3s"/>
-  <rect class="onda" x="70" y="64" width="12" height="36" style="animation-delay:.6s"/>
-  <rect class="onda" x="92" y="42" width="12" height="80" style="animation-delay:.9s"/>
-</g>
-<path d="M118 82 H148 M142 76 L148 82 L142 88" stroke="#A8B0C9" stroke-width="2" fill="none"/>
-<g fill="#7FD6B2" shape-rendering="crispEdges">
-  <rect x="164" y="44" width="10" height="88"/>
-  <rect x="178" y="66" width="10" height="66"/>
-  <rect x="192" y="52" width="10" height="80"/>
-  <rect x="206" y="78" width="10" height="54"/>
-  <rect x="220" y="38" width="10" height="94"/>
-  <rect x="234" y="60" width="10" height="72"/>
-  <rect x="248" y="84" width="10" height="48"/>
-  <rect x="262" y="70" width="10" height="62"/>
-</g>
-<text x="26" y="26" font-size="12" fill="#A8B0C9">5.726 músicas</text>
-<text x="272" y="154" font-size="12" fill="#A8B0C9" text-anchor="end">8 medidas</text>
+const arteEnem = () => `<svg class="cn" role="img" aria-label="Uma linha percorre um grupo de estudantes e marca quem está em risco" viewBox="18 40 394 112">
+<defs><path id="cn-pessoa" d="M4 54h8v8h-8zM0 74v-4h4v-4h8v4h4v4z"/></defs>
+<use href="#cn-pessoa" x="33" y="0" fill="#3A4A7A"/><use href="#cn-pessoa" x="67" y="0" fill="#3A4A7A"/><use href="#cn-pessoa" x="101" y="0" fill="#3A4A7A"/><use href="#cn-pessoa" x="135" y="0" fill="#3A4A7A"/><use class="cn-marca" style="animation-delay:0.96s" href="#cn-pessoa" x="135" y="0" fill="#FF5A47"/><use href="#cn-pessoa" x="169" y="0" fill="#3A4A7A"/><use href="#cn-pessoa" x="203" y="0" fill="#3A4A7A"/><use href="#cn-pessoa" x="237" y="0" fill="#3A4A7A"/><use href="#cn-pessoa" x="271" y="0" fill="#3A4A7A"/><use href="#cn-pessoa" x="305" y="0" fill="#3A4A7A"/><use href="#cn-pessoa" x="339" y="0" fill="#3A4A7A"/><use class="cn-marca" style="animation-delay:2.28s" href="#cn-pessoa" x="339" y="0" fill="#FF5A47"/><use href="#cn-pessoa" x="373" y="0" fill="#3A4A7A"/><use href="#cn-pessoa" x="33" y="28" fill="#3A4A7A"/><use href="#cn-pessoa" x="67" y="28" fill="#3A4A7A"/><use href="#cn-pessoa" x="101" y="28" fill="#3A4A7A"/><use href="#cn-pessoa" x="135" y="28" fill="#3A4A7A"/><use class="cn-marca" style="animation-delay:0.96s" href="#cn-pessoa" x="135" y="28" fill="#FF5A47"/><use href="#cn-pessoa" x="169" y="28" fill="#3A4A7A"/><use href="#cn-pessoa" x="203" y="28" fill="#3A4A7A"/><use href="#cn-pessoa" x="237" y="28" fill="#3A4A7A"/><use href="#cn-pessoa" x="271" y="28" fill="#3A4A7A"/><use href="#cn-pessoa" x="305" y="28" fill="#3A4A7A"/><use href="#cn-pessoa" x="339" y="28" fill="#3A4A7A"/><use class="cn-marca" style="animation-delay:2.28s" href="#cn-pessoa" x="339" y="28" fill="#FF5A47"/><use href="#cn-pessoa" x="373" y="28" fill="#3A4A7A"/><use href="#cn-pessoa" x="33" y="56" fill="#3A4A7A"/><use href="#cn-pessoa" x="67" y="56" fill="#3A4A7A"/><use href="#cn-pessoa" x="101" y="56" fill="#3A4A7A"/><use class="cn-marca" style="animation-delay:0.74s" href="#cn-pessoa" x="101" y="56" fill="#FF5A47"/><use href="#cn-pessoa" x="135" y="56" fill="#3A4A7A"/><use href="#cn-pessoa" x="169" y="56" fill="#3A4A7A"/><use href="#cn-pessoa" x="203" y="56" fill="#3A4A7A"/><use href="#cn-pessoa" x="237" y="56" fill="#3A4A7A"/><use href="#cn-pessoa" x="271" y="56" fill="#3A4A7A"/><use href="#cn-pessoa" x="305" y="56" fill="#3A4A7A"/><use href="#cn-pessoa" x="339" y="56" fill="#3A4A7A"/><use class="cn-marca" style="animation-delay:2.28s" href="#cn-pessoa" x="339" y="56" fill="#FF5A47"/><use href="#cn-pessoa" x="373" y="56" fill="#3A4A7A"/><rect class="cn-varre" x="28" y="48" width="3" height="88" fill="#8AA2FF"/>
 </svg>`;
 
-// Alzheimer: DUAS classes (sem e com diagnóstico), seguindo base/tours.mjs e fatos.md
-const arteAlzheimer = () => `<svg role="img" aria-label="Amostras passando pelo modelo e indo para duas classes: sem e com diagnóstico" viewBox="0 0 288 164" font-family="JetBrains Mono, monospace" shape-rendering="crispEdges">
-<g fill="#3D52A8">
-  <rect x="20" y="54" width="10" height="10" fill="#5B7CFF"/>
-  <rect x="34" y="54" width="10" height="10" fill="#FF5A47"/>
-  <rect x="48" y="54" width="10" height="10" fill="#5B7CFF"/>
-  <rect x="20" y="68" width="10" height="10" fill="#FF5A47"/>
-  <rect x="34" y="68" width="10" height="10" fill="#5B7CFF"/>
-  <rect x="48" y="68" width="10" height="10" fill="#FF5A47"/>
-  <rect x="20" y="82" width="10" height="10" fill="#5B7CFF"/>
-  <rect x="34" y="82" width="10" height="10" fill="#5B7CFF"/>
-  <rect x="48" y="82" width="10" height="10" fill="#FF5A47"/>
-  <rect x="20" y="96" width="10" height="10" fill="#FF5A47"/>
-  <rect x="34" y="96" width="10" height="10" fill="#5B7CFF"/>
-  <rect x="48" y="96" width="10" height="10" fill="#5B7CFF"/>
-</g>
-<path d="M68 82 H112 M106 76 L112 82 L106 88" stroke="#A8B0C9" stroke-width="2" fill="none"/>
-<rect x="118" y="62" width="62" height="40" rx="4" fill="#1E2754" stroke="#7D97FF" stroke-width="2"/>
-<text x="149" y="86" font-size="12" fill="#E8ECF7" text-anchor="middle">MODELO</text>
-<path d="M182 82 H198 M198 48 V116 M198 48 H206 M198 116 H206" stroke="#A8B0C9" stroke-width="2" fill="none"/>
-<rect x="206" y="32" width="64" height="32" rx="4" fill="none" stroke="#5B7CFF" stroke-width="1.5"/>
-<rect x="256" y="44" width="8" height="8" fill="#5B7CFF"/>
-<rect x="206" y="100" width="64" height="32" rx="4" fill="none" stroke="#FF5A47" stroke-width="1.5"/>
-<rect x="256" y="112" width="8" height="8" fill="#FF5A47"/>
-<rect class="t0" x="62" y="78" width="8" height="8" fill="#5B7CFF"/>
-<rect class="t1" x="62" y="78" width="8" height="8" fill="#FF5A47"/>
-<g font-size="12" fill="#E8ECF7">
-  <text x="214" y="52">SEM</text>
-  <text x="214" y="120">COM</text>
-</g>
-<text x="144" y="154" font-size="12" fill="#A8B0C9" text-anchor="middle">OASIS · 2 classes</text>
+const arteMusica = () => `<svg class="cn" role="img" aria-label="A letra de uma música é lida, trechos são marcados e viram oito medidas" viewBox="18 40 394 112">
+<rect x="31" y="62" width="68" height="68" rx="8" fill="#182036" stroke="#5B7CFF"/>
+<path d="M55 76h28v32h-4v4h-10v-4h-3v-7h3v-3h8v-14h-16v28h-4v4h-10v-4h-3v-7h3v-3h8z" fill="#5B7CFF"/>
+<path class="cn-fluxo" d="M106 96H146" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="154" y="54" width="80" height="84" fill="#E9ECF5"/>
+<rect x="162" y="62" width="22" height="4" fill="#A9B2C9"/>
+<rect x="188" y="62" width="30" height="4" fill="#A9B2C9"/>
+<rect x="162" y="72" width="34" height="4" fill="#A9B2C9"/>
+<rect x="200" y="72" width="24" height="4" fill="#A9B2C9"/>
+<rect x="162" y="82" width="18" height="4" fill="#A9B2C9"/>
+<rect x="184" y="82" width="40" height="4" fill="#A9B2C9"/>
+<rect x="162" y="96" width="28" height="4" fill="#A9B2C9"/>
+<rect x="194" y="96" width="20" height="4" fill="#A9B2C9"/>
+<rect x="162" y="106" width="40" height="4" fill="#A9B2C9"/>
+<rect x="206" y="106" width="18" height="4" fill="#A9B2C9"/>
+<rect x="162" y="116" width="16" height="4" fill="#A9B2C9"/>
+<rect x="182" y="116" width="32" height="4" fill="#A9B2C9"/>
+<rect x="162" y="126" width="30" height="4" fill="#A9B2C9"/>
+<rect x="196" y="126" width="24" height="4" fill="#A9B2C9"/>
+<rect class="cn-e2" x="186" y="60" width="34" height="8" rx="1" fill="#5B7CFF"/>
+<rect class="cn-e2" x="182" y="80" width="44" height="8" rx="1" fill="#C58BFF" style="animation-delay:0.35s"/>
+<rect class="cn-e2" x="160" y="104" width="44" height="8" rx="1" fill="#7BE0B5" style="animation-delay:0.7s"/>
+<rect class="cn-e2" x="194" y="124" width="28" height="8" rx="1" fill="#FF5A47" style="animation-delay:1.05s"/>
+<path class="cn-fluxo" d="M242 96H280" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="288" y="58" width="112" height="76" rx="8" fill="#182036" stroke="#2A3552"/>
+<rect x="297" y="70" width="42" height="3" fill="#2A3552"/>
+<rect class="cn-desliza" x="327" y="67" width="6" height="9" fill="#5B7CFF"/>
+<rect x="349" y="70" width="42" height="3" fill="#2A3552"/>
+<rect class="cn-desliza" x="361" y="67" width="6" height="9" fill="#C58BFF" style="animation-delay:0.12s"/>
+<rect x="297" y="86" width="42" height="3" fill="#2A3552"/>
+<rect class="cn-desliza" x="319" y="83" width="6" height="9" fill="#7BE0B5" style="animation-delay:0.24s"/>
+<rect x="349" y="86" width="42" height="3" fill="#2A3552"/>
+<rect class="cn-desliza" x="383" y="83" width="6" height="9" fill="#FF5A47" style="animation-delay:0.36s"/>
+<rect x="297" y="102" width="42" height="3" fill="#2A3552"/>
+<rect class="cn-desliza" x="313" y="99" width="6" height="9" fill="#5B7CFF" style="animation-delay:0.48s"/>
+<rect x="349" y="102" width="42" height="3" fill="#2A3552"/>
+<rect class="cn-desliza" x="377" y="99" width="6" height="9" fill="#C58BFF" style="animation-delay:0.6s"/>
+<rect x="297" y="118" width="42" height="3" fill="#2A3552"/>
+<rect class="cn-desliza" x="305" y="115" width="6" height="9" fill="#7BE0B5" style="animation-delay:0.72s"/>
+<rect x="349" y="118" width="42" height="3" fill="#2A3552"/>
+<rect class="cn-desliza" x="373" y="115" width="6" height="9" fill="#FF5A47" style="animation-delay:0.84s"/>
 </svg>`;
 
-const arteMnist = () => `<svg role="img" aria-label="Dígito escrito à mão mapeado em duas características" viewBox="0 0 288 164" font-family="JetBrains Mono, monospace" shape-rendering="crispEdges">
-<g fill="#E8ECF7">
-  <rect x="28" y="34" width="12" height="12"/>
-  <rect x="64" y="34" width="12" height="12"/>
-  <rect x="28" y="48" width="12" height="12"/>
-  <rect x="64" y="48" width="12" height="12"/>
-  <rect x="28" y="62" width="12" height="12"/>
-  <rect x="42" y="62" width="12" height="12"/>
-  <rect x="56" y="62" width="12" height="12"/>
-  <rect x="64" y="62" width="12" height="12"/>
-  <rect x="64" y="76" width="12" height="12"/>
-  <rect x="64" y="90" width="12" height="12"/>
-</g>
-<path d="M92 68 H128 M122 62 L128 68 L122 74" stroke="#A8B0C9" stroke-width="2" fill="none"/>
-<path d="M148 24 V134 H266" stroke="#2A3552" stroke-width="2" fill="none"/>
-<line x1="158" y1="120" x2="254" y2="38" stroke="#5B7CFF" stroke-width="2" stroke-dasharray="5 4"/>
-<circle cx="176" cy="54" r="6" fill="#7FD6B2"/>
-<circle cx="192" cy="70" r="6" fill="#7FD6B2"/>
-<circle class="pulso-ponto" cx="222" cy="94" r="7" fill="#FF8A7A"/>
-<circle cx="238" cy="112" r="6" fill="#F2C14E"/>
-<text x="52" y="134" font-size="12" fill="#A8B0C9" text-anchor="middle">0 · 1 · 4 · 5</text>
-<text x="208" y="156" font-size="12" fill="#A8B0C9" text-anchor="middle">2 características</text>
+const arteAlzheimer = () => `<svg class="cn" role="img" aria-label="Amostras passam por cinco modelos comparados lado a lado e são separadas em duas classes, sem e com diagnóstico" viewBox="18 40 394 112">
+<rect x="35" y="64" width="11" height="11" fill="#3A4A7A"/>
+<rect x="52" y="64" width="11" height="11" fill="#3A4A7A"/>
+<rect x="69" y="64" width="11" height="11" fill="#3A4A7A"/>
+<rect x="86" y="64" width="11" height="11" fill="#3A4A7A"/>
+<rect x="35" y="81" width="11" height="11" fill="#3A4A7A"/>
+<rect x="52" y="81" width="11" height="11" fill="#3A4A7A"/>
+<rect x="69" y="81" width="11" height="11" fill="#3A4A7A"/>
+<rect x="86" y="81" width="11" height="11" fill="#3A4A7A"/>
+<rect x="35" y="98" width="11" height="11" fill="#3A4A7A"/>
+<rect x="52" y="98" width="11" height="11" fill="#3A4A7A"/>
+<rect x="69" y="98" width="11" height="11" fill="#3A4A7A"/>
+<rect x="86" y="98" width="11" height="11" fill="#3A4A7A"/>
+<rect x="35" y="115" width="11" height="11" fill="#3A4A7A"/>
+<rect x="52" y="115" width="11" height="11" fill="#3A4A7A"/>
+<rect x="69" y="115" width="11" height="11" fill="#3A4A7A"/>
+<rect x="86" y="115" width="11" height="11" fill="#3A4A7A"/>
+<path class="cn-fluxo" d="M108 96H146" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="154" y="54" width="80" height="84" rx="8" fill="#182036" stroke="#2A3552"/>
+<rect x="163" y="62.0" width="62" height="10" rx="2" fill="#2A3552"/>
+<rect x="163" y="76.5" width="62" height="10" rx="2" fill="#2A3552"/>
+<rect x="163" y="91.0" width="62" height="10" rx="2" fill="#2A3552"/>
+<rect x="163" y="105.5" width="62" height="10" rx="2" fill="#2A3552"/>
+<rect x="163" y="120.0" width="62" height="10" rx="2" fill="#2A3552"/>
+<rect class="cn-testa" x="163" y="62" width="62" height="10" rx="2" fill="none" stroke="#8AA2FF" stroke-width="2"/>
+<rect class="cn-e2" x="167" y="65.0" width="38" height="4" fill="#3A4A7A"/>
+<rect class="cn-e2" x="167" y="79.5" width="44" height="4" fill="#3A4A7A" style="animation-delay:0.3s"/>
+<rect class="cn-e2" x="167" y="94.0" width="54" height="4" fill="#7BE0B5" style="animation-delay:0.6s"/>
+<rect class="cn-e2" x="167" y="108.5" width="30" height="4" fill="#3A4A7A" style="animation-delay:0.9s"/>
+<rect class="cn-e2" x="167" y="123.0" width="41" height="4" fill="#3A4A7A" style="animation-delay:1.2s"/>
+<path class="cn-fluxo" d="M242 96H280" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="288" y="54" width="112" height="39" rx="8" fill="#182036" stroke="#5B7CFF"/>
+<text x="299" y="77" font-size="10.5" fill="#C9D1E8" text-anchor="start">SEM</text>
+<rect class="cn-e3" x="330" y="63" width="8" height="8" fill="#5B7CFF"/>
+<rect class="cn-e3" x="343" y="63" width="8" height="8" fill="#5B7CFF" style="animation-delay:0.09s"/>
+<rect class="cn-e3" x="356" y="63" width="8" height="8" fill="#5B7CFF" style="animation-delay:0.18s"/>
+<rect class="cn-e3" x="369" y="63" width="8" height="8" fill="#5B7CFF" style="animation-delay:0.27s"/>
+<rect class="cn-e3" x="382" y="63" width="8" height="8" fill="#5B7CFF" style="animation-delay:0.36s"/>
+<rect class="cn-e3" x="330" y="76" width="8" height="8" fill="#5B7CFF" style="animation-delay:0.45s"/>
+<rect class="cn-e3" x="343" y="76" width="8" height="8" fill="#5B7CFF" style="animation-delay:0.54s"/>
+<rect class="cn-e3" x="356" y="76" width="8" height="8" fill="#5B7CFF" style="animation-delay:0.63s"/>
+<rect class="cn-e3" x="369" y="76" width="8" height="8" fill="#5B7CFF" style="animation-delay:0.72s"/>
+<rect class="cn-e3" x="382" y="76" width="8" height="8" fill="#5B7CFF" style="animation-delay:0.81s"/>
+<rect x="288" y="99" width="112" height="39" rx="8" fill="#182036" stroke="#FFC857"/>
+<text x="299" y="122" font-size="10.5" fill="#C9D1E8" text-anchor="start">COM</text>
+<rect class="cn-e3" x="330" y="108" width="8" height="8" fill="#FFC857"/>
+<rect class="cn-e3" x="343" y="108" width="8" height="8" fill="#FFC857" style="animation-delay:0.09s"/>
+<rect class="cn-e3" x="356" y="108" width="8" height="8" fill="#FFC857" style="animation-delay:0.18s"/>
+<rect class="cn-e3" x="369" y="108" width="8" height="8" fill="#FFC857" style="animation-delay:0.27s"/>
+<rect class="cn-e3" x="382" y="108" width="8" height="8" fill="#FFC857" style="animation-delay:0.36s"/>
+<rect class="cn-e3" x="330" y="121" width="8" height="8" fill="#FFC857" style="animation-delay:0.45s"/>
 </svg>`;
 
-const arteOrcamento = () => `<svg role="img" aria-label="Série de barras de receitas e despesas da Paraíba de 2014 a 2023" viewBox="0 0 288 164" font-family="JetBrains Mono, monospace" shape-rendering="crispEdges">
-<g>
-  <rect x="28" y="88" width="10" height="44" fill="#7FD6B2"/>
-  <rect x="40" y="96" width="10" height="36" fill="#FF8A7A"/>
-  <rect x="70" y="78" width="10" height="54" fill="#7FD6B2"/>
-  <rect x="82" y="86" width="10" height="46" fill="#FF8A7A"/>
-  <rect x="112" y="70" width="10" height="62" fill="#7FD6B2"/>
-  <rect x="124" y="76" width="10" height="56" fill="#FF8A7A"/>
-  <rect x="154" y="54" width="10" height="78" fill="#7FD6B2"/>
-  <rect x="166" y="64" width="10" height="68" fill="#FF8A7A"/>
-  <rect x="196" y="42" width="10" height="90" fill="#7FD6B2"/>
-  <rect x="208" y="52" width="10" height="80" fill="#FF8A7A"/>
-  <rect x="238" y="34" width="10" height="98" fill="#7FD6B2"/>
-  <rect x="250" y="46" width="10" height="86" fill="#FF8A7A"/>
-</g>
-<rect class="varre-orc" x="28" y="24" width="2" height="110" fill="#F2C14E"/>
-<path d="M20 132 H270" stroke="#2A3552" stroke-width="2"/>
-<text x="24" y="154" font-size="12" fill="#A8B0C9">2014</text>
-<text x="268" y="154" font-size="12" fill="#A8B0C9" text-anchor="end">2023</text>
+const arteMnist = () => `<svg class="cn" role="img" aria-label="Um dígito desenhado em pixels vira duas pistas, tinta e simetria, e cai num gráfico com quatro grupos" viewBox="18 40 394 112">
+<rect x="31" y="58" width="76" height="76" rx="4" fill="#182036" stroke="#2A3552"/>
+<path d="M35 62h8v8h-8zM45 62h8v8h-8zM55 62h8v8h-8zM65 62h8v8h-8zM75 62h8v8h-8zM85 62h8v8h-8zM95 62h8v8h-8zM35 72h8v8h-8zM45 72h8v8h-8zM55 72h8v8h-8zM65 72h8v8h-8zM75 72h8v8h-8zM85 72h8v8h-8zM95 72h8v8h-8zM35 82h8v8h-8zM45 82h8v8h-8zM55 82h8v8h-8zM65 82h8v8h-8zM75 82h8v8h-8zM85 82h8v8h-8zM95 82h8v8h-8zM35 92h8v8h-8zM45 92h8v8h-8zM55 92h8v8h-8zM65 92h8v8h-8zM75 92h8v8h-8zM85 92h8v8h-8zM95 92h8v8h-8zM35 102h8v8h-8zM45 102h8v8h-8zM55 102h8v8h-8zM65 102h8v8h-8zM75 102h8v8h-8zM85 102h8v8h-8zM95 102h8v8h-8zM35 112h8v8h-8zM45 112h8v8h-8zM55 112h8v8h-8zM65 112h8v8h-8zM75 112h8v8h-8zM85 112h8v8h-8zM95 112h8v8h-8zM35 122h8v8h-8zM45 122h8v8h-8zM55 122h8v8h-8zM65 122h8v8h-8zM75 122h8v8h-8zM85 122h8v8h-8zM95 122h8v8h-8z" fill="#212B49"/>
+<rect class="cn-e1" x="45" y="72" width="8" height="8" fill="#E9ECF5"/>
+<rect class="cn-e1" x="45" y="82" width="8" height="8" fill="#E9ECF5" style="animation-delay:0.1s"/>
+<rect class="cn-e1" x="45" y="92" width="8" height="8" fill="#E9ECF5" style="animation-delay:0.2s"/>
+<rect class="cn-e1" x="55" y="92" width="8" height="8" fill="#E9ECF5" style="animation-delay:0.3s"/>
+<rect class="cn-e1" x="65" y="92" width="8" height="8" fill="#E9ECF5" style="animation-delay:0.4s"/>
+<rect class="cn-e1" x="75" y="92" width="8" height="8" fill="#E9ECF5" style="animation-delay:0.5s"/>
+<rect class="cn-e1" x="85" y="92" width="8" height="8" fill="#E9ECF5" style="animation-delay:0.6s"/>
+<rect class="cn-e1" x="75" y="72" width="8" height="8" fill="#E9ECF5" style="animation-delay:0.7s"/>
+<rect class="cn-e1" x="75" y="82" width="8" height="8" fill="#E9ECF5" style="animation-delay:0.8s"/>
+<rect class="cn-e1" x="75" y="102" width="8" height="8" fill="#E9ECF5" style="animation-delay:0.9s"/>
+<rect class="cn-e1" x="75" y="112" width="8" height="8" fill="#E9ECF5" style="animation-delay:1.0s"/>
+<path class="cn-fluxo" d="M114 96H146" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/>
+<text x="154" y="71" font-size="10.5" fill="#9AA6C2" text-anchor="start">tinta</text>
+<rect x="154" y="78" width="80" height="8" fill="#212B49"/>
+<rect class="cn-enche" x="154" y="78" width="46" height="8" fill="#8AA2FF"/>
+<text x="154" y="111" font-size="10.5" fill="#9AA6C2" text-anchor="start">simetria</text>
+<rect x="154" y="118" width="80" height="8" fill="#212B49"/>
+<rect class="cn-enche" x="154" y="118" width="28" height="8" fill="#C58BFF"/>
+<path class="cn-fluxo" d="M242 96H280" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="288" y="58" width="112" height="76" rx="8" fill="#182036" stroke="#2A3552"/>
+<path d="M298 66V125H391" fill="none" stroke="#3A4A7A" stroke-width="2"/>
+<rect x="362" y="70" width="6" height="6" fill="#5B7CFF"/>
+<rect x="372" y="76" width="6" height="6" fill="#5B7CFF"/>
+<rect x="380" y="69" width="6" height="6" fill="#5B7CFF"/>
+<rect x="370" y="85" width="6" height="6" fill="#5B7CFF"/>
+<rect x="308" y="70" width="6" height="6" fill="#FFC857"/>
+<rect x="316" y="77" width="6" height="6" fill="#FFC857"/>
+<rect x="306" y="82" width="6" height="6" fill="#FFC857"/>
+<rect x="320" y="68" width="6" height="6" fill="#FFC857"/>
+<rect x="326" y="98" width="6" height="6" fill="#7BE0B5"/>
+<rect x="338" y="94" width="6" height="6" fill="#7BE0B5"/>
+<rect x="332" y="109" width="6" height="6" fill="#7BE0B5"/>
+<rect x="362" y="108" width="6" height="6" fill="#FF5A47"/>
+<rect x="374" y="104" width="6" height="6" fill="#FF5A47"/>
+<rect x="368" y="116" width="6" height="6" fill="#FF5A47"/>
+<rect x="382" y="112" width="6" height="6" fill="#FF5A47"/>
+<rect class="cn-pousa" x="343" y="102" width="9" height="9" fill="#7BE0B5" stroke="#E9ECF5"/>
 </svg>`;
 
-const arteTestes = () => `<svg role="img" aria-label="Curva normal com regiões de rejeição nas caudas" viewBox="0 0 288 164" font-family="JetBrains Mono, monospace">
-<path class="cauda" d="M20 132 L20 128 Q42 126 62 110 L62 132 Z" fill="rgba(255,90,71,0.35)"/>
-<path class="cauda" d="M226 110 Q246 126 268 128 L268 132 L226 132 Z" fill="rgba(255,90,71,0.35)"/>
-<path d="M20 128 Q64 124 92 78 T144 30 T196 78 Q224 124 268 128" fill="none" stroke="#7D97FF" stroke-width="3"/>
-<path d="M144 26 V132" stroke="#F2C14E" stroke-width="1.5" stroke-dasharray="4 4"/>
-<path d="M16 132 H272" stroke="#2A3552" stroke-width="2"/>
-<text x="144" y="154" font-size="12" fill="#A8B0C9" text-anchor="middle">SciPy · Statsmodels</text>
+const arteOrcamento = () => `<svg class="cn" role="img" aria-label="Moedas empilhadas viram dez anos de contas organizadas por área, com 2020 e 2021 em destaque" viewBox="18 40 394 112">
+<g class="cn-moeda">
+<rect x="33" y="128" width="22" height="8" rx="2" fill="#FFC857"/><rect x="38" y="131" width="12" height="2" fill="#B8892F"/>
+</g>
+<g class="cn-moeda" style="animation-delay:0.12s">
+<rect x="33" y="118" width="22" height="8" rx="2" fill="#FFC857"/><rect x="38" y="121" width="12" height="2" fill="#B8892F"/>
+</g>
+<g class="cn-moeda" style="animation-delay:0.24s">
+<rect x="33" y="108" width="22" height="8" rx="2" fill="#FFC857"/><rect x="38" y="111" width="12" height="2" fill="#B8892F"/>
+</g>
+<g class="cn-moeda" style="animation-delay:0.36s">
+<rect x="33" y="98" width="22" height="8" rx="2" fill="#FFC857"/><rect x="38" y="101" width="12" height="2" fill="#B8892F"/>
+</g>
+<g class="cn-moeda" style="animation-delay:0.48s">
+<rect x="33" y="88" width="22" height="8" rx="2" fill="#FFC857"/><rect x="38" y="91" width="12" height="2" fill="#B8892F"/>
+</g>
+<g class="cn-moeda" style="animation-delay:0.3s">
+<rect x="59" y="128" width="22" height="8" rx="2" fill="#FFC857"/><rect x="64" y="131" width="12" height="2" fill="#B8892F"/>
+</g>
+<g class="cn-moeda" style="animation-delay:0.42s">
+<rect x="59" y="118" width="22" height="8" rx="2" fill="#FFC857"/><rect x="64" y="121" width="12" height="2" fill="#B8892F"/>
+</g>
+<g class="cn-moeda" style="animation-delay:0.54s">
+<rect x="59" y="108" width="22" height="8" rx="2" fill="#FFC857"/><rect x="64" y="111" width="12" height="2" fill="#B8892F"/>
+</g>
+<g class="cn-moeda" style="animation-delay:0.66s">
+<rect x="59" y="98" width="22" height="8" rx="2" fill="#FFC857"/><rect x="64" y="101" width="12" height="2" fill="#B8892F"/>
+</g>
+<g class="cn-moeda" style="animation-delay:0.78s">
+<rect x="59" y="88" width="22" height="8" rx="2" fill="#FFC857"/><rect x="64" y="91" width="12" height="2" fill="#B8892F"/>
+</g>
+<g class="cn-moeda" style="animation-delay:0.9s">
+<rect x="59" y="78" width="22" height="8" rx="2" fill="#FFC857"/><rect x="64" y="81" width="12" height="2" fill="#B8892F"/>
+</g>
+<g class="cn-moeda" style="animation-delay:1.02s">
+<rect x="59" y="68" width="22" height="8" rx="2" fill="#FFC857"/><rect x="64" y="71" width="12" height="2" fill="#B8892F"/>
+</g>
+<g class="cn-moeda" style="animation-delay:0.6s">
+<rect x="85" y="128" width="22" height="8" rx="2" fill="#FFC857"/><rect x="90" y="131" width="12" height="2" fill="#B8892F"/>
+</g>
+<g class="cn-moeda" style="animation-delay:0.72s">
+<rect x="85" y="118" width="22" height="8" rx="2" fill="#FFC857"/><rect x="90" y="121" width="12" height="2" fill="#B8892F"/>
+</g>
+<g class="cn-moeda" style="animation-delay:0.84s">
+<rect x="85" y="108" width="22" height="8" rx="2" fill="#FFC857"/><rect x="90" y="111" width="12" height="2" fill="#B8892F"/>
+</g>
+<g class="cn-moeda" style="animation-delay:0.96s">
+<rect x="85" y="98" width="22" height="8" rx="2" fill="#FFC857"/><rect x="90" y="101" width="12" height="2" fill="#B8892F"/>
+</g>
+<rect x="29" y="138" width="82" height="2" fill="#3A4A7A"/>
+<path class="cn-fluxo" d="M118 96H146" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="154" y="54" width="246" height="84" rx="8" fill="#182036" stroke="#2A3552"/>
+<path d="M164 62h18v9h-18zM164 75h18v9h-18zM164 88h18v9h-18zM164 101h18v9h-18zM187 62h18v9h-18zM187 75h18v9h-18zM187 88h18v9h-18zM187 101h18v9h-18zM210 62h18v9h-18zM210 75h18v9h-18zM210 88h18v9h-18zM210 101h18v9h-18zM233 62h18v9h-18zM233 75h18v9h-18zM233 88h18v9h-18zM233 101h18v9h-18zM256 62h18v9h-18zM256 75h18v9h-18zM256 88h18v9h-18zM256 101h18v9h-18zM279 62h18v9h-18zM279 75h18v9h-18zM279 88h18v9h-18zM279 101h18v9h-18zM302 62h18v9h-18zM302 75h18v9h-18zM302 88h18v9h-18zM302 101h18v9h-18zM325 62h18v9h-18zM325 75h18v9h-18zM325 88h18v9h-18zM325 101h18v9h-18zM348 62h18v9h-18zM348 75h18v9h-18zM348 88h18v9h-18zM348 101h18v9h-18zM371 62h18v9h-18zM371 75h18v9h-18zM371 88h18v9h-18zM371 101h18v9h-18z" fill="#2A3552"/>
+<g class="cn-e2">
+<rect x="164" y="62" width="18" height="9" fill="#5B7CFF"/><rect x="164" y="75" width="18" height="9" fill="#7BE0B5"/><rect x="164" y="88" width="18" height="9" fill="#C58BFF"/><rect x="164" y="101" width="18" height="9" fill="#8AA2FF"/>
+</g>
+<g class="cn-e2" style="animation-delay:0.14s">
+<rect x="187" y="62" width="18" height="9" fill="#5B7CFF"/><rect x="187" y="75" width="18" height="9" fill="#7BE0B5"/><rect x="187" y="88" width="18" height="9" fill="#C58BFF"/><rect x="187" y="101" width="18" height="9" fill="#8AA2FF"/>
+</g>
+<g class="cn-e2" style="animation-delay:0.28s">
+<rect x="210" y="62" width="18" height="9" fill="#5B7CFF"/><rect x="210" y="75" width="18" height="9" fill="#7BE0B5"/><rect x="210" y="88" width="18" height="9" fill="#C58BFF"/><rect x="210" y="101" width="18" height="9" fill="#8AA2FF"/>
+</g>
+<g class="cn-e2" style="animation-delay:0.42s">
+<rect x="233" y="62" width="18" height="9" fill="#5B7CFF"/><rect x="233" y="75" width="18" height="9" fill="#7BE0B5"/><rect x="233" y="88" width="18" height="9" fill="#C58BFF"/><rect x="233" y="101" width="18" height="9" fill="#8AA2FF"/>
+</g>
+<g class="cn-e2" style="animation-delay:0.56s">
+<rect x="256" y="62" width="18" height="9" fill="#5B7CFF"/><rect x="256" y="75" width="18" height="9" fill="#7BE0B5"/><rect x="256" y="88" width="18" height="9" fill="#C58BFF"/><rect x="256" y="101" width="18" height="9" fill="#8AA2FF"/>
+</g>
+<g class="cn-e2" style="animation-delay:0.7s">
+<rect x="279" y="62" width="18" height="9" fill="#5B7CFF"/><rect x="279" y="75" width="18" height="9" fill="#7BE0B5"/><rect x="279" y="88" width="18" height="9" fill="#C58BFF"/><rect x="279" y="101" width="18" height="9" fill="#8AA2FF"/>
+</g>
+<g class="cn-e2" style="animation-delay:0.84s">
+<rect x="302" y="62" width="18" height="9" fill="#7BE0B5"/><rect x="302" y="75" width="18" height="9" fill="#C58BFF"/><rect x="302" y="88" width="18" height="9" fill="#8AA2FF"/><rect x="302" y="101" width="18" height="9" fill="#5B7CFF"/>
+</g>
+<g class="cn-e2" style="animation-delay:0.98s">
+<rect x="325" y="62" width="18" height="9" fill="#7BE0B5"/><rect x="325" y="75" width="18" height="9" fill="#C58BFF"/><rect x="325" y="88" width="18" height="9" fill="#8AA2FF"/><rect x="325" y="101" width="18" height="9" fill="#5B7CFF"/>
+</g>
+<g class="cn-e2" style="animation-delay:1.12s">
+<rect x="348" y="62" width="18" height="9" fill="#C58BFF"/><rect x="348" y="75" width="18" height="9" fill="#8AA2FF"/><rect x="348" y="88" width="18" height="9" fill="#5B7CFF"/><rect x="348" y="101" width="18" height="9" fill="#7BE0B5"/>
+</g>
+<g class="cn-e2" style="animation-delay:1.26s">
+<rect x="371" y="62" width="18" height="9" fill="#C58BFF"/><rect x="371" y="75" width="18" height="9" fill="#8AA2FF"/><rect x="371" y="88" width="18" height="9" fill="#5B7CFF"/><rect x="371" y="101" width="18" height="9" fill="#7BE0B5"/>
+</g>
+<rect class="cn-e3" x="299" y="58" width="47" height="56" rx="3" fill="none" stroke="#FFC857" stroke-width="2"/>
+<text x="164" y="130" font-size="10.5" fill="#9AA6C2" text-anchor="start">2014</text>
+<text x="322" y="130" font-size="10.5" fill="#FFC857" text-anchor="middle">2020–21</text>
+<text x="389" y="130" font-size="10.5" fill="#9AA6C2" text-anchor="end">2023</text>
+</svg>`;
+
+const arteTestes = () => `<svg class="cn" role="img" aria-label="Uma moeda é testada, o resultado cai na ponta da curva e um em cada vinte testes dá alarme falso" viewBox="18 40 394 112">
+<g class="cn-moedinha">
+<circle cx="69" cy="96" r="30" fill="#FFC857"/><circle cx="69" cy="96" r="23" fill="none" stroke="#B8892F" stroke-width="2"/><path d="M64 87h5v-4h5v22h5v5h-15v-5h5v-13h-5z" fill="#14182B"/>
+</g>
+<path class="cn-fluxo" d="M108 96H140" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/>
+<rect class="cn-e1" x="149" y="126" width="8" height="4" fill="#FF5A47" style="animation-delay:0.6s"/>
+<rect class="cn-e1" x="158" y="121" width="8" height="9" fill="#FF5A47" style="animation-delay:0.48s"/>
+<rect class="cn-e1" x="167" y="112" width="8" height="18" fill="#5B7CFF" style="animation-delay:0.36s"/>
+<rect class="cn-e1" x="176" y="98" width="8" height="32" fill="#5B7CFF" style="animation-delay:0.24s"/>
+<rect class="cn-e1" x="185" y="82" width="8" height="48" fill="#5B7CFF" style="animation-delay:0.12s"/>
+<rect class="cn-e1" x="194" y="72" width="8" height="58" fill="#5B7CFF"/>
+<rect class="cn-e1" x="203" y="82" width="8" height="48" fill="#5B7CFF" style="animation-delay:0.12s"/>
+<rect class="cn-e1" x="212" y="98" width="8" height="32" fill="#5B7CFF" style="animation-delay:0.24s"/>
+<rect class="cn-e1" x="221" y="112" width="8" height="18" fill="#5B7CFF" style="animation-delay:0.36s"/>
+<rect class="cn-e1" x="230" y="121" width="8" height="9" fill="#FF5A47" style="animation-delay:0.48s"/>
+<rect class="cn-e1" x="239" y="126" width="8" height="4" fill="#FF5A47" style="animation-delay:0.6s"/>
+<rect x="146" y="131" width="104" height="2" fill="#3A4A7A"/>
+<path d="M166.5 62V130M229.5 62V130" stroke="#8AA2FF" stroke-width="1.5" stroke-dasharray="3 4"/>
+<rect class="cn-cai" x="233" y="66" width="8" height="8" fill="#E9ECF5"/>
+<path class="cn-fluxo" d="M256 96H280" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="288" y="58" width="112" height="76" rx="8" fill="#182036" stroke="#2A3552"/>
+<rect class="cn-e3" x="301" y="66" width="13" height="8" rx="1" fill="#3A4A7A"/>
+<rect class="cn-e3" x="320" y="66" width="13" height="8" rx="1" fill="#3A4A7A" style="animation-delay:0.05s"/>
+<rect class="cn-e3" x="339" y="66" width="13" height="8" rx="1" fill="#3A4A7A" style="animation-delay:0.1s"/>
+<rect class="cn-e3" x="358" y="66" width="13" height="8" rx="1" fill="#3A4A7A" style="animation-delay:0.15s"/>
+<rect class="cn-e3" x="377" y="66" width="13" height="8" rx="1" fill="#3A4A7A" style="animation-delay:0.2s"/>
+<rect class="cn-e3" x="301" y="78" width="13" height="8" rx="1" fill="#3A4A7A" style="animation-delay:0.25s"/>
+<rect class="cn-e3" x="320" y="78" width="13" height="8" rx="1" fill="#3A4A7A" style="animation-delay:0.3s"/>
+<rect class="cn-e3" x="339" y="78" width="13" height="8" rx="1" fill="#3A4A7A" style="animation-delay:0.35s"/>
+<rect class="cn-e3" x="358" y="78" width="13" height="8" rx="1" fill="#3A4A7A" style="animation-delay:0.4s"/>
+<rect class="cn-e3" x="377" y="78" width="13" height="8" rx="1" fill="#3A4A7A" style="animation-delay:0.45s"/>
+<rect class="cn-e3" x="301" y="90" width="13" height="8" rx="1" fill="#3A4A7A" style="animation-delay:0.5s"/>
+<rect class="cn-e3" x="320" y="90" width="13" height="8" rx="1" fill="#3A4A7A" style="animation-delay:0.55s"/>
+<rect class="cn-e3" x="339" y="90" width="13" height="8" rx="1" fill="#3A4A7A" style="animation-delay:0.6s"/>
+<rect class="cn-e3" x="358" y="90" width="13" height="8" rx="1" fill="#FF5A47" style="animation-delay:0.65s"/>
+<rect class="cn-e3" x="377" y="90" width="13" height="8" rx="1" fill="#3A4A7A" style="animation-delay:0.7s"/>
+<rect class="cn-e3" x="301" y="102" width="13" height="8" rx="1" fill="#3A4A7A" style="animation-delay:0.75s"/>
+<rect class="cn-e3" x="320" y="102" width="13" height="8" rx="1" fill="#3A4A7A" style="animation-delay:0.8s"/>
+<rect class="cn-e3" x="339" y="102" width="13" height="8" rx="1" fill="#3A4A7A" style="animation-delay:0.85s"/>
+<rect class="cn-e3" x="358" y="102" width="13" height="8" rx="1" fill="#3A4A7A" style="animation-delay:0.9s"/>
+<rect class="cn-e3" x="377" y="102" width="13" height="8" rx="1" fill="#3A4A7A" style="animation-delay:0.95s"/>
+<text x="344" y="127" font-size="10.5" fill="#C9D1E8" text-anchor="middle" font-weight="700">1 em 20</text>
 </svg>`;
 
 const PROJETOS = [
@@ -198,7 +334,7 @@ const PROJETOS = [
     fmt: 'NO AR · DEZ/2026',
     nome: 'Diário Aberto',
     desc: 'Agente de IA com RAG que responde sobre diários oficiais citando data, página e link. Projeto próprio, em testes. Python, FastAPI, LangGraph, pgvector, TypeScript e AWS.',
-    arte: () => diario().replace('font-size="10.5"', 'font-size="12"'),
+    arte: arteDiario,
     destaque: true,
     siteUrl: URL_DIARIO_SITE,
   },
@@ -334,8 +470,7 @@ ${cabeca({
   caminho: '',
   api,
 })}
-<style>${inicioCss}
-${cenaCss}</style>
+<style>${inicioCss}</style>
 </head>
 <body>
 <div class="pagina">

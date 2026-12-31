@@ -668,24 +668,50 @@ button{font-family:inherit}
 /* Animações calmas (uma por cartão) */
 svg *{transform-box:fill-box}
 @keyframes blink{50%{opacity:0}}
-.pkA{animation:pkA 4.2s ease-in-out infinite}
-@keyframes pkA{0%{transform:translate(0,0);opacity:0}15%,80%{opacity:1}100%{transform:translate(64px,0);opacity:0}}
-.orb1{animation:orb1 6s ease-in-out infinite}
-@keyframes orb1{50%{transform:translate(4px,2px)}}
-.draw2{stroke-dasharray:380;animation:draw2 7s ease-in-out infinite}
-@keyframes draw2{0%,15%{stroke-dashoffset:380}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.onda{transform-origin:center;animation:onda 4.8s ease-in-out infinite}
-@keyframes onda{50%{transform:scaleY(0.65)}}
-.t0{animation:t0 5.4s ease-in-out infinite}
-.t1{animation:t1 5.4s ease-in-out infinite;animation-delay:2.7s}
-@keyframes t0{0%{transform:translate(0,0);opacity:0}12%{opacity:1}40%{transform:translate(52px,0);opacity:1}50%,60%{opacity:0}72%{transform:translate(126px,0);opacity:1}100%{transform:translate(158px,-34px);opacity:1}}
-@keyframes t1{0%{transform:translate(0,0);opacity:0}12%{opacity:1}40%{transform:translate(52px,0);opacity:1}50%,60%{opacity:0}72%{transform:translate(126px,0);opacity:1}100%{transform:translate(158px,34px);opacity:1}}
-.pulso-ponto{animation:pulsoPonto 4.4s ease-in-out infinite}
-@keyframes pulsoPonto{50%{opacity:0.45}}
-.varre-orc{animation:varreOrc 7.5s linear infinite}
-@keyframes varreOrc{0%{transform:translateX(0);opacity:0.9}88%{transform:translateX(218px);opacity:0.9}100%{transform:translateX(218px);opacity:0}}
-.cauda{animation:cauda 5.5s ease-in-out infinite}
-@keyframes cauda{50%{opacity:0.25}}
+/* Cenas dos projetos, no mesmo padrão do README (classes cn-) */
+.cn{display:block;width:100%;height:100%}
+.cn text{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+.cn-fluxo{animation:cn-fluxo 2.4s linear infinite}
+.cn-gira{transform-box:fill-box;transform-origin:center;animation:cn-gira 9s linear infinite}
+.cn-surge{animation:cn-surge .9s ease-out both}
+.cn-varre{animation:cn-varre 7s linear infinite}
+.cn-marca{animation:cn-marca 7s steps(2) infinite both}
+.cn-leitura{animation:cn-leitura 9s ease-in-out infinite}
+.cn-achado{animation:cn-achado 9s ease infinite both}
+.cn-resposta{animation:cn-resposta 9s ease infinite both}
+@keyframes cn-fluxo{to{stroke-dashoffset:-20}}
+@keyframes cn-gira{to{transform:rotate(360deg)}}
+@keyframes cn-surge{from{opacity:0}}
+@keyframes cn-varre{0%,5%{transform:none}75%,100%{transform:translateX(372px)}}
+@keyframes cn-marca{0%,8%{opacity:0}16%,92%{opacity:1}100%{opacity:0}}
+@keyframes cn-leitura{0%,6%{transform:none}40%,100%{transform:translateY(33px)}}
+@keyframes cn-achado{0%,38%{opacity:0}44%,94%{opacity:1}100%{opacity:0}}
+@keyframes cn-resposta{0%,50%{opacity:0;transform:translateX(-6px)}58%,94%{opacity:1;transform:none}100%{opacity:0}}
+.cn-e1{animation:cn-e1 9s ease infinite both}
+.cn-e2{animation:cn-e2 9s ease infinite both}
+.cn-e3{animation:cn-e3 9s ease infinite both}
+.cn-desliza{animation:cn-desliza 9s ease infinite both}
+.cn-testa{animation:cn-testa 9s steps(1) infinite both}
+.cn-enche{transform-box:fill-box;transform-origin:left;animation:cn-enche 9s ease infinite both}
+.cn-pousa{animation:cn-pousa 9s ease infinite both}
+.cn-moeda{animation:cn-moeda 9s ease-out infinite both}
+.cn-moedinha{transform-box:fill-box;transform-origin:center;animation:cn-moedinha 9s ease-in-out infinite}
+.cn-cai{animation:cn-cai 9s ease-in infinite both}
+@keyframes cn-e1{0%,2%{opacity:0}8%,94%{opacity:1}100%{opacity:0}}
+@keyframes cn-e2{0%,28%{opacity:0}35%,94%{opacity:1}100%{opacity:0}}
+@keyframes cn-e3{0%,54%{opacity:0}61%,94%{opacity:1}100%{opacity:0}}
+@keyframes cn-desliza{0%,52%{opacity:0;transform:translateX(-8px)}62%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes cn-testa{0%{transform:none}20%{transform:translateY(14.5px)}27%{transform:translateY(29px)}34%{transform:translateY(43.5px)}41%{transform:translateY(58px)}48%,100%{transform:translateY(29px)}}
+@keyframes cn-enche{0%,28%{transform:scaleX(0);opacity:1}42%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes cn-pousa{0%,54%{opacity:0;transform:translate(-40px,-6px)}64%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes cn-moeda{0%,2%{opacity:0;transform:translateY(-14px)}9%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes cn-moedinha{0%,4%{transform:none}12%{transform:scaleX(.08)}20%,100%{transform:none}}
+@keyframes cn-cai{0%,36%{opacity:0;transform:translateY(-14px)}42%{opacity:1}50%,94%{opacity:1;transform:translateY(47px)}100%{opacity:0;transform:translateY(47px)}}
+@media (prefers-reduced-motion:reduce){.cn *{animation:none!important}.cn-testa{transform:translateY(29px)}.cn-cai{transform:translateY(47px)}}
+
+/* Encaixe no cartão */
+.arte{background:#0E1424;border-color:#2A3552}
+@media (min-width:1100px){.pcard{width:clamp(350px,27vw,400px)}.pcard-destaque{width:clamp(390px,31vw,470px)}}
 
 /* Ajuste fino para telas de menor altura como 1280x720 */
 @media (min-width:1100px) and (max-height:750px){
