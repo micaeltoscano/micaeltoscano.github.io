@@ -537,3 +537,9 @@ def test_instrucao_sistema_regras_chave() -> None:
     assert "rg" in sis
     assert "telefone" in sis
     assert "micael.toscano@gmail.com" in sis
+
+
+def test_citar_nao_encontrei_entre_aspas_conta_como_encontrado() -> None:
+    assert principal._resposta_indica_nao_encontrei("Não encontrei isso nos documentos do Micael.")
+    assert principal._resposta_indica_nao_encontrei("I couldn't find that in Micael's documents.")
+    assert not principal._resposta_indica_nao_encontrei('A avaliação teve 10 de 10 "não encontrei" corretos.')
