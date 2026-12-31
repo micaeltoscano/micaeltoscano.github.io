@@ -733,6 +733,9 @@ svg *{transform-box:fill-box}
 @media (min-width:1100px){
   /* Cartões com a altura do conteúdo (todos iguais ao mais alto); se faltar altura, a cena encolhe */
   .carrossel{flex:0 1 auto;align-items:stretch}
+  /* O que sobra de altura vai para cima do bloco de projetos: os cartões descem e terminam junto com o stats.md */
+  .projetos{justify-content:flex-end;padding-top:6px}
+  .projetos-topo{margin-bottom:4px}
   .pcard{height:auto}
   .projetos{container-type:inline-size}
   .pcard{--w:calc((100cqw - 28px) / 2.45);width:var(--w);min-width:0}
