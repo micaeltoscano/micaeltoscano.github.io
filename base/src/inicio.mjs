@@ -6,7 +6,7 @@ import { ingles } from './ingles.mjs';
 const URL_DIARIO_SITE = 'https://micaeltoscano.github.io/diario-aberto/';
 
 const arteDiario = () => `<svg class="cn" role="img" aria-label="Uma pergunta, o diário sendo lido e a resposta com data e página" viewBox="18 40 394 112">
-<path d="M31 70h76v34h-58l-8 9v-9h-10z" fill="#182036" stroke="#5B7CFF"/><path d="M47.2 90.8V85.1H51.8V82H45.9V86.4H42.6V80.6H44.9V78.4H52.8V80.6H55.1V86.4H52.8V88.6H50.5V90.8ZM47.2 95.3V91.8H50.5V95.3Z" fill="#5B7CFF"/><rect x="61" y="80" width="36" height="5" fill="#8AA2FF"/><rect x="61" y="90" width="24" height="5" fill="#8AA2FF"/><path class="cn-fluxo" d="M114 88H146" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/><path class="cn-fluxo" d="M250 96H280" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/><rect x="164" y="48" width="80" height="88" fill="#141C33" stroke="#2A3552"/><rect x="159" y="51" width="80" height="88" fill="#141C33" stroke="#2A3552"/><rect x="154" y="54" width="80" height="88" fill="#E9ECF5"/><rect x="162" y="61" width="64" height="7" fill="#14182B"/><rect x="162" y="75" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="75" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="84" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="84" width="26" height="4" fill="#A9B2C9"/><rect x="162" y="93" width="26" height="4" fill="#A9B2C9"/><rect x="196" y="93" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="102" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="102" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="111" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="111" width="22" height="4" fill="#A9B2C9"/><rect x="162" y="120" width="22" height="4" fill="#A9B2C9"/><rect x="196" y="120" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="129" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="129" width="30" height="4" fill="#A9B2C9"/><rect class="cn-achado" x="193" y="99" width="37" height="16" fill="#FFC857"/><rect x="196" y="102" width="30" height="4" fill="#14182B"/><rect x="196" y="108.5" width="22" height="4" fill="#14182B"/><rect class="cn-leitura" x="150" y="72" width="88" height="3" fill="#FF5A47"/><g class="cn-resposta"><rect x="288" y="58" width="112" height="76" rx="8" fill="#182036" stroke="#7BE0B5"/><rect x="299" y="70" width="88" height="5" fill="#C9D1E8"/><rect x="299" y="81" width="74" height="5" fill="#C9D1E8"/><rect x="299" y="92" width="52" height="5" fill="#C9D1E8"/><rect x="299" y="107" width="90" height="17" rx="4" fill="#FFC857"/><text x="344" y="119" font-size="10.5" fill="#0A0D16" letter-spacing="0" font-weight="700" text-anchor="middle">data + página</text></g>
+<path d="M31 70h76v34h-58l-8 9v-9h-10z" fill="#182036" stroke="#5B7CFF"/><path d="M47.2 90.8V85.1H51.8V82H45.9V86.4H42.6V80.6H44.9V78.4H52.8V80.6H55.1V86.4H52.8V88.6H50.5V90.8ZM47.2 95.3V91.8H50.5V95.3Z" fill="#5B7CFF"/><rect x="61" y="80" width="36" height="5" fill="#8AA2FF"/><rect x="61" y="90" width="24" height="5" fill="#8AA2FF"/><path class="cn-fluxo" d="M114 88H146" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/><path class="cn-fluxo" d="M250 96H280" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/><rect x="164" y="48" width="80" height="88" fill="#141C33" stroke="#2A3552"/><rect x="159" y="51" width="80" height="88" fill="#141C33" stroke="#2A3552"/><rect x="154" y="54" width="80" height="88" fill="#E9ECF5"/><rect x="162" y="61" width="64" height="7" fill="#14182B"/><rect x="162" y="75" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="75" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="84" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="84" width="26" height="4" fill="#A9B2C9"/><rect x="162" y="93" width="26" height="4" fill="#A9B2C9"/><rect x="196" y="93" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="102" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="102" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="111" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="111" width="22" height="4" fill="#A9B2C9"/><rect x="162" y="120" width="22" height="4" fill="#A9B2C9"/><rect x="196" y="120" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="129" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="129" width="30" height="4" fill="#A9B2C9"/><rect class="cn-achado" x="193" y="99" width="37" height="16" fill="#FFC857"/><rect x="196" y="102" width="30" height="4" fill="#14182B"/><rect x="196" y="108.5" width="22" height="4" fill="#14182B"/><rect class="cn-leitura" x="150" y="72" width="88" height="3" fill="#FF5A47"/><g class="cn-resposta"><rect x="288" y="58" width="112" height="76" rx="8" fill="#182036" stroke="#7BE0B5"/><rect x="299" y="70" width="88" height="5" fill="#C9D1E8"/><rect x="299" y="81" width="74" height="5" fill="#C9D1E8"/><rect x="299" y="92" width="52" height="5" fill="#C9D1E8"/><rect x="277" y="104" width="134" height="22" rx="4" fill="#FFC857"/><text x="344" y="120" font-size="10.5" fill="#0A0D16" letter-spacing="-0.4" font-weight="700" text-anchor="middle">data + página</text></g>
 </svg>`;
 
 const arteConecta = () => `<svg class="cn" role="img" aria-label="Uma mensagem de cidadão vira um pedido com protocolo e aparece no mapa da prefeitura" viewBox="18 40 394 112">
@@ -30,7 +30,7 @@ const arteConecta = () => `<svg class="cn" role="img" aria-label="Uma mensagem d
 <rect x="162" y="99" width="7" height="7" fill="#5B7CFF"/><rect x="174" y="100.5" width="46" height="4" fill="#A9B2C9"/>
 </g>
 <g class="cn-e2" style="animation-delay:1.1s">
-<rect x="162" y="114" width="64" height="17" rx="4" fill="#FFC857"/><text x="194" y="126" font-size="10.5" fill="#0A0D16" text-anchor="middle" font-weight="700">protocolo</text>
+<rect x="146" y="112" width="96" height="22" rx="4" fill="#FFC857"/><text x="194" y="128" font-size="10.5" fill="#0A0D16" letter-spacing="-0.4" text-anchor="middle" font-weight="700">protocolo</text>
 </g>
 <path class="cn-fluxo" d="M242 96H280" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/>
 <rect x="288" y="58" width="112" height="76" rx="8" fill="#182036" stroke="#2A3552"/>
@@ -132,7 +132,7 @@ const arteAlzheimer = () => `<svg class="cn" role="img" aria-label="Amostras pas
 <rect class="cn-e2" x="167" y="123.0" width="41" height="4" fill="#3A4A7A" style="animation-delay:1.2s"/>
 <path class="cn-fluxo" d="M242 96H280" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/>
 <rect x="288" y="54" width="112" height="39" rx="8" fill="#182036" stroke="#5B7CFF"/>
-<text x="299" y="77" font-size="10.5" fill="#C9D1E8" text-anchor="start">SEM</text>
+<text x="296" y="77" font-size="10.5" fill="#C9D1E8" text-anchor="start">SEM</text>
 <rect class="cn-e3" x="330" y="63" width="8" height="8" fill="#5B7CFF"/>
 <rect class="cn-e3" x="343" y="63" width="8" height="8" fill="#5B7CFF" style="animation-delay:0.09s"/>
 <rect class="cn-e3" x="356" y="63" width="8" height="8" fill="#5B7CFF" style="animation-delay:0.18s"/>
@@ -144,7 +144,7 @@ const arteAlzheimer = () => `<svg class="cn" role="img" aria-label="Amostras pas
 <rect class="cn-e3" x="369" y="76" width="8" height="8" fill="#5B7CFF" style="animation-delay:0.72s"/>
 <rect class="cn-e3" x="382" y="76" width="8" height="8" fill="#5B7CFF" style="animation-delay:0.81s"/>
 <rect x="288" y="99" width="112" height="39" rx="8" fill="#182036" stroke="#FFC857"/>
-<text x="299" y="122" font-size="10.5" fill="#C9D1E8" text-anchor="start">COM</text>
+<text x="296" y="122" font-size="10.5" fill="#C9D1E8" text-anchor="start">COM</text>
 <rect class="cn-e3" x="330" y="108" width="8" height="8" fill="#FFC857"/>
 <rect class="cn-e3" x="343" y="108" width="8" height="8" fill="#FFC857" style="animation-delay:0.09s"/>
 <rect class="cn-e3" x="356" y="108" width="8" height="8" fill="#FFC857" style="animation-delay:0.18s"/>
@@ -280,8 +280,8 @@ const arteOrcamento = () => `<svg class="cn" role="img" aria-label="Moedas empil
 </g>
 <rect class="cn-e3" x="299" y="58" width="47" height="56" rx="3" fill="none" stroke="#FFC857" stroke-width="2"/>
 <text x="164" y="130" font-size="10.5" fill="#9AA6C2" text-anchor="start">2014</text>
-<text x="322" y="130" font-size="10.5" fill="#FFC857" text-anchor="middle">2020–21</text>
-<text x="389" y="130" font-size="10.5" fill="#9AA6C2" text-anchor="end">2023</text>
+<text x="317" y="130" font-size="10.5" fill="#FFC857" letter-spacing="-0.5" text-anchor="middle">2020–21</text>
+<text x="398" y="130" font-size="10.5" fill="#9AA6C2" letter-spacing="-0.5" text-anchor="end">2023</text>
 </svg>`;
 
 const arteTestes = () => `<svg class="cn" role="img" aria-label="Uma moeda é testada, o resultado cai na ponta da curva e um em cada vinte testes dá alarme falso" viewBox="18 40 394 112">
@@ -347,8 +347,8 @@ const PROJETOS = [
     fmt: 'EM EQUIPE · ACELLERAI',
     nome: 'Conecta Paraíba',
     frase: "Canal no WhatsApp que transforma mensagens de cidadãos em pedidos organizados.",
-    ficha: { problema: "Organizar os pedidos que cidadãos mandam por mensagem.", papel: "Dev full stack e engenheiro de IA na AcellerAI.", resultado: "" },
-    tags: [],
+    ficha: { problema: "Organizar os pedidos que cidadãos mandam por mensagem.", papel: "Atuei da IA ao painel web, com fluxos multiagentes e o painel de mapas e indicadores.", formato: "", resultado: "" },
+    tags: ["Python", "Multiagentes", "GraphRAG", "LLM"],
     arte: arteConecta,
   },
   {
@@ -357,8 +357,8 @@ const PROJETOS = [
     fmt: 'EM EQUIPE · JUN–AGO/2026',
     nome: 'Vibe Check',
     frase: "Playlists do Spotify para grupos, com peso igual para o gosto de cada pessoa.",
-    ficha: { problema: "Montar playlists de grupo sem favorecer ninguém.", papel: "", resultado: "" },
-    tags: ["FastAPI", "PostgreSQL", "React", "Ollama"],
+    ficha: { problema: "Recomendações comuns atendem uma pessoa e ignoram o resto do grupo.", papel: "Projetei o motor que concilia os gostos e protege quem seria menos atendido.", formato: "", resultado: "Aplicação completa, do login à playlist criada no Spotify do anfitrião." },
+    tags: ["Python", "FastAPI", "PostgreSQL", "React", "Docker", "Ollama"],
     arte: arteVibe,
   },
   {
@@ -367,8 +367,8 @@ const PROJETOS = [
     fmt: 'EM DUPLA · MAR–ABR/2026',
     nome: 'ENEM em dados',
     frase: "Microdados do ENEM de 2019 a 2023, tratados com Pandas.",
-    ficha: { problema: "", papel: "", resultado: "71,08% no melhor experimento; 69,06% treinando em outros anos e testando em 2023." },
-    tags: ["Pandas"],
+    ficha: { problema: "Identificar cedo estudantes com risco de baixo desempenho.", papel: "", formato: "Em dupla.", resultado: "69% de acerto em 2023, ano que o modelo nunca viu." },
+    tags: ["Python", "Pandas", "Scikit-learn", "Keras"],
     arte: arteEnem,
   },
   {
@@ -376,9 +376,9 @@ const PROJETOS = [
     num: 'PROJ-05',
     fmt: 'EM GRUPO',
     nome: 'Música e mente',
-    frase: "Hábitos musicais, bem-estar e letras de 5.726 músicas, com 8 medidas por letra.",
-    ficha: { problema: "", papel: "", resultado: "É associação, não causa." },
-    tags: [],
+    frase: "Hábitos musicais, bem-estar e letras de músicas.",
+    ficha: { problema: "", papel: "", formato: "Em grupo.", resultado: "5.726 músicas analisadas, com 8 medidas por letra. É associação, não causa." },
+    tags: ["Python", "Pandas", "Scikit-learn", "NLTK", "Gensim"],
     arte: arteMusica,
   },
   {
@@ -387,8 +387,8 @@ const PROJETOS = [
     fmt: 'EM GRUPO · FEV–ABR/2026',
     nome: 'Alzheimer em dados',
     frase: "Relatório de disciplina: 5 modelos em dados OASIS, com e sem diagnóstico.",
-    ficha: { problema: "", papel: "", resultado: "Melhor modelo: regressão logística, com 97%." },
-    tags: [],
+    ficha: { problema: "", papel: "", formato: "Em grupo.", resultado: "97% de acurácia com regressão logística, em base pequena. Estudo acadêmico, sem uso médico." },
+    tags: ["Python", "Pandas", "Scikit-learn", "SciPy"],
     arte: arteAlzheimer,
   },
   {
@@ -396,9 +396,9 @@ const PROJETOS = [
     num: 'PROJ-07',
     fmt: 'EM DUPLA',
     nome: 'MNIST na mão',
-    frase: "3 modelos programados do zero, com 2 características por imagem, para os dígitos 0, 1, 4 e 5.",
-    ficha: { problema: "", papel: "", resultado: "" },
-    tags: [],
+    frase: "3 modelos, 2 características por imagem, para os dígitos 0, 1, 4 e 5.",
+    ficha: { problema: "Reconhecer dígitos com modelos programados do zero.", papel: "", formato: "Em dupla.", resultado: "96,86% de acurácia em 1.115 imagens de teste." },
+    tags: ["Python", "NumPy", "Pandas", "Scikit-learn"],
     arte: arteMnist,
   },
   {
@@ -406,9 +406,9 @@ const PROJETOS = [
     num: 'PROJ-08',
     fmt: 'EM GRUPO',
     nome: 'Orçamento da Paraíba',
-    frase: "Receitas e despesas públicas da Paraíba de 2014 a 2023.",
-    ficha: { problema: "", papel: "", resultado: "" },
-    tags: [],
+    frase: "Receitas e despesas públicas da Paraíba, ano a ano.",
+    ficha: { problema: "Entender para onde foi o dinheiro público de 2014 a 2023.", papel: "", formato: "Em grupo.", resultado: "Setores agrupados por trajetória de investimento e comparação entre anos eleitorais e não eleitorais." },
+    tags: ["Python", "Pandas", "SciPy", "Scikit-learn"],
     arte: arteOrcamento,
   },
   {
@@ -416,16 +416,16 @@ const PROJETOS = [
     num: 'PROJ-09',
     fmt: 'EM DUPLA',
     nome: 'Testes de hipóteses',
-    frase: "Testes estatísticos programados do zero e comparados com bibliotecas prontas.",
-    ficha: { problema: "", papel: "", resultado: "" },
-    tags: ["SciPy", "Statsmodels"],
+    frase: "Implementação e conferência de testes estatísticos de hipóteses.",
+    ficha: { problema: "", papel: "", formato: "Em dupla.", resultado: "Testes programados do zero e conferidos com SciPy e Statsmodels." },
+    tags: ["Python", "NumPy", "SciPy", "Statsmodels"],
     arte: arteTestes,
   },
 ];
 
-// Ficha de RPG: só as linhas com fato confirmado no fatos.md; as outras ficam de fora.
+// Ficha de RPG: só as linhas com fato confirmado no fatos.md. Sem papel informado, mostra o formato (em dupla, em grupo).
 const renderFicha = (f) => {
-  const linhas = [['PROBLEMA', f.problema], ['MEU PAPEL', f.papel], ['RESULTADO', f.resultado]].filter(([, v]) => v);
+  const linhas = [['PROBLEMA', f.problema], f.papel ? ['MEU PAPEL', f.papel] : ['FORMATO', f.formato], ['RESULTADO', f.resultado]].filter(([, v]) => v);
   return linhas.length ? `<dl class="pcard-ficha">${linhas.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : '';
 };
 
@@ -639,6 +639,15 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   </main>
 </div>
 <script>${scriptCarrossel}</script>
+<script>
+(function(){
+  function ajustar(v){var r=v.getBoundingClientRect();if(!r.width)return;var s=Math.min(r.width/394,r.height/112);
+    v.style.setProperty('--fs',Math.max(10.5,Math.min(16,12/s)).toFixed(2)+'px');}
+  var cenas=document.querySelectorAll('svg.cn');
+  cenas.forEach(ajustar);
+  if(window.ResizeObserver){var ro=new ResizeObserver(function(es){es.forEach(function(e){ajustar(e.target)})});cenas.forEach(function(v){ro.observe(v)});}
+})();
+</script>
 ${rodape()}
 </body>
 </html>`;

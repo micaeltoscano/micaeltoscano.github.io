@@ -568,7 +568,8 @@ button{font-family:inherit}
 .pcard-destaque{
   width:clamp(390px,31vw,470px);
   background:#141C33;
-  border:2px solid #5B7CFF;
+  border:1px solid #5B7CFF;
+  box-shadow:inset 0 0 0 1px #5B7CFF;
 }
 .pcard-meta{
   display:flex;
@@ -585,7 +586,7 @@ button{font-family:inherit}
 .pcard-destaque .pcard-num{color:#7FD6B2}
 
 .arte{
-  flex:1 1 auto;
+  flex:0 0 auto;
   aspect-ratio:394/150;
   min-height:0;
   border-radius:10px;
@@ -687,7 +688,7 @@ svg *{transform-box:fill-box}
 @keyframes blink{50%{opacity:0}}
 /* Cenas dos projetos, no mesmo padrão do README (classes cn-) */
 .cn{display:block;width:100%;height:100%}
-.cn text{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+.cn text{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs,10.5px)}
 .cn-fluxo{animation:cn-fluxo 2.4s linear infinite}
 .cn-gira{transform-box:fill-box;transform-origin:center;animation:cn-gira 9s linear infinite}
 .cn-surge{animation:cn-surge .9s ease-out both}
@@ -733,8 +734,8 @@ svg *{transform-box:fill-box}
 @media (min-width:1100px){
   /* Cartões com a altura do conteúdo (todos iguais ao mais alto); se faltar altura, a cena encolhe */
   .carrossel{flex:0 1 auto;align-items:stretch}
-  /* O que sobra de altura vai para cima do bloco de projetos: os cartões descem e terminam junto com o stats.md */
-  .projetos{justify-content:flex-end;padding-top:6px}
+  /* O que sobra de altura fica dividido acima e abaixo do bloco de projetos */
+  .projetos{justify-content:center;padding-top:6px}
   .projetos-topo{margin-bottom:4px}
   .pcard{height:auto}
   .projetos{container-type:inline-size}
@@ -743,6 +744,18 @@ svg *{transform-box:fill-box}
 }
 @container (min-width:1300px){
   .pcard{--w:calc((100cqw - 42px) / 3.4)}
+}
+/* Carrossel estreito (telas de 1100 a 1300px): cartões maiores, para a cena não ficar miúda */
+@container (max-width:860px){
+  .pcard{--w:calc((100cqw - 14px) / 1.6)}
+  .pcard-destaque{width:var(--w)}
+}
+@media (min-width:1100px){
+  /* Mesma altura de cena em todos os cartões (vem da largura de um cartão comum): títulos alinhados */
+  .arte{height:calc((var(--w) - 30px) * var(--ar, 0.38))}
+  /* Se um cartão tem menos texto, a sobra se divide entre os blocos em vez de ficar antes dos botões */
+  .pcard-tit,.pcard-frase,.pcard-ficha,.pcard-tags{margin-bottom:auto}
+  .pcard-acoes{margin-top:0}
 }
 
 /* Ajuste fino para telas de menor altura como 1280x720 */
@@ -886,5 +899,38 @@ svg *{transform-box:fill-box}
 
 @media (min-width:1100px) and (max-width:1279px){
   .conversar-tit{display:none}
+}
+
+@media (min-width:1600px) and (min-height:1000px){
+  .arte{--ar:0.47}
+  .pcard{padding:18px;gap:12px}
+  .pcard-tit{font-size:26px}
+  .pcard-destaque .pcard-tit{font-size:28px}
+  .pcard-frase{font-size:15.5px}
+  .pcard-ficha{gap:7px;padding-top:10px}
+  .pcard-ficha div{grid-template-columns:96px minmax(0,1fr)}
+  .pcard-ficha dt{font-size:13px}
+  .pcard-ficha dd{font-size:14.5px}
+  .pcard-tags li{font-size:13px;padding:4px 8px}
+  .btn-prim,.btn-sec{height:46px;font-size:14px}
+}
+
+/* Telas de até 860px de altura (1440x780): caixa da cena justa ao desenho e textos mais compactos, para caber sem rolar */
+@media (min-width:1100px) and (max-height:860px){
+  .arte{--ar:0.31}
+  .pcard{padding:12px;gap:7px}
+  .pcard-tit{font-size:20px}
+  .pcard-destaque .pcard-tit{font-size:22px}
+  .pcard-frase{font-size:12.5px;line-height:1.35}
+  .pcard-ficha{padding-top:6px;gap:3px}
+  .pcard-ficha dd{font-size:12px;line-height:1.28}
+  .pcard-tags li{padding:2px 5px}
+  .btn-prim,.btn-sec{height:36px}
+}
+@media (min-width:1100px) and (max-height:800px){
+  .arte{--ar:0.27}
+}
+@media (min-width:1400px) and (max-height:800px){
+  .arte{--ar:0.29}
 }
 `;
