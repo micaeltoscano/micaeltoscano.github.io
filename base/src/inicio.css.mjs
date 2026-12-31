@@ -159,9 +159,8 @@ button{font-family:inherit}
 }
 .avatar-m{
   position:relative;
-  width:clamp(108px,9vw,132px);
+  flex:0 0 44%;
   min-height:clamp(118px,10vw,146px);
-  flex-shrink:0;
   background:#0E1322;
   border:2px solid #2A3552;
   border-radius:12px;
@@ -176,7 +175,7 @@ button{font-family:inherit}
 .avatar-m span{
   font-family:'Pixelify Sans',sans-serif;
   font-weight:700;
-  font-size:clamp(68px,6vw,88px);
+  font-size:clamp(76px,7vw,104px);
   line-height:1;
   color:#F4F6FC;
   text-shadow:3px 3px 0 #3D52A8;
@@ -225,7 +224,7 @@ button{font-family:inherit}
   background:#0E1322;
   border:1px solid #2A3552;
   border-radius:10px;
-  padding:8px 11px;
+  padding:7px 10px;
 }
 .mini-k{
   font-family:'JetBrains Mono',monospace;
@@ -718,7 +717,7 @@ svg *{transform-box:fill-box}
   .pagina{padding:12px 20px 14px;gap:10px}
   .perfil{padding:12px 15px;gap:7px}
   .nome{font-size:34px}
-  .avatar-m{width:96px;min-height:112px}
+  .avatar-m{min-height:112px}
   .avatar-m span{font-size:62px}
   .mini-card{padding:6px 9px}
   .mini-v{font-size:15px}
@@ -816,6 +815,7 @@ svg *{transform-box:fill-box}
     flex-direction:column;
   }
   .avatar-m{
+    flex:none;
     width:100%;
     min-height:110px;
   }
