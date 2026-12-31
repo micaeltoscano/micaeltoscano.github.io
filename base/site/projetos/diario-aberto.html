@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Diário Aberto · Micael Toscano</title><meta name="description" content="Agente de IA que responde perguntas sobre diários oficiais e mostra data, página e link da fonte."><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0A0D16">
+<link rel="icon" href="../icone.svg"><link rel="stylesheet" href="../site.css"><style>
+
+
+a{color:#FF7A6A}a:hover{color:#8FA5FF}
+@keyframes blink{50%{opacity:0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+svg *{transform-box:fill-box}
+.sway{animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(-0.3deg) translateY(-3px)}}
+.blinkc{animation:pulse 2.4s steps(2) infinite}
+.bob{animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.attr{transition:border-color .2s, transform .2s}
+.attr:hover{border-color:#FF7A6A !important;transform:translateY(-2px)}
+.ltile{transition:transform .2s, border-color .2s}
+.ltile:hover{transform:translateY(-4px);border-color:#FF7A6A !important}
+.ltile:hover svg{animation:wiggle .5s ease}
+@keyframes wiggle{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.nudge{display:inline-block;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}
+.pcard{transition:transform .25s ease, box-shadow .25s ease}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(0,0,0,.45)}
+.glow{animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}50%{filter:drop-shadow(0 0 5px currentColor)}}
+.shine{animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,70%{transform:translateX(-60px) skewX(-20deg)}100%{transform:translateX(200px) skewX(-20deg)}}
+/* Conecta */
+.pkA{animation:pkA 2.4s linear infinite}.pkB{animation:pkB 2.4s linear infinite}.pkC{animation:pkC 2.4s linear infinite}
+@keyframes pkA{0%{transform:translate(0,0);opacity:0}10%,85%{opacity:1}100%{transform:translate(64px,0);opacity:0}}
+@keyframes pkB{0%{transform:translate(0,0);opacity:0}10%,85%{opacity:1}100%{transform:translate(66px,-50px);opacity:0}}
+@keyframes pkC{0%{transform:translate(0,0);opacity:0}10%,85%{opacity:1}100%{transform:translate(66px,50px);opacity:0}}
+.nodep{animation:nodep 2.4s linear infinite}
+@keyframes nodep{0%,82%{fill:#1E2754}92%{fill:#A8423A}100%{fill:#1E2754}}
+.dot{animation:dot 1.2s ease-in-out infinite}
+@keyframes dot{30%{transform:translateY(-3px)}60%{transform:translateY(0)}}
+/* ClipHub */
+.bars rect{transform-origin:bottom;animation:bar 1.4s ease-in-out infinite}
+.bars rect:nth-child(3n){animation-duration:1.1s;animation-delay:-.3s}
+.bars rect:nth-child(3n+1){animation-duration:1.8s;animation-delay:-.7s}
+@keyframes bar{50%{transform:scaleY(.5)}}
+.peak rect{transform-origin:bottom;animation:peak 2.2s ease-in-out infinite}
+.peak rect:nth-child(2n){animation-delay:-.6s}
+@keyframes peak{50%{transform:scaleY(.82)}}
+.playhead{animation:playhead 5s linear infinite}
+@keyframes playhead{from{transform:translateX(0)}to{transform:translateX(266px)}}
+.brk{animation:pulse 1.8s ease-in-out infinite}
+.rise{animation:rise 2.4s ease-out infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+/* VCT */
+.draw{stroke-dasharray:420;animation:draw 4.5s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:420}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-420}}
+.mk{transform-origin:center;animation:mk 4.5s ease-in-out infinite;opacity:0}
+@keyframes mk{0%,8%{opacity:0;transform:scale(.2)}18%,85%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.2)}}
+.ring{transform-origin:center;animation:ring 1.6s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
+/* Vibe */
+.orb1{animation:orb1 4s ease-in-out infinite}.orb2{animation:orb2 4.4s ease-in-out infinite}.orb3{animation:orb3 3.8s ease-in-out infinite}
+@keyframes orb1{50%{transform:translate(5px,3px)}}
+@keyframes orb2{50%{transform:translate(-5px,3px)}}
+@keyframes orb3{50%{transform:translate(0,-5px)}}
+.flt{animation:flt 3s ease-out infinite;opacity:0}
+@keyframes flt{0%{transform:translate(0,0);opacity:0}20%{opacity:1}100%{transform:translate(10px,-46px);opacity:0}}
+/* ENEM */
+.grow rect{transform-origin:bottom;animation:grow 5s ease-out infinite}
+@keyframes grow{0%{transform:scaleY(0)}25%,85%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.draw2{stroke-dasharray:360;animation:draw2 5s ease-in-out infinite}
+@keyframes draw2{0%,22%{stroke-dashoffset:360}50%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:360}}
+/* Alzheimer */
+.flk rect{animation:flk 2.2s ease-in-out infinite}
+@keyframes flk{50%{opacity:.35}}
+.t0{animation:t0 3.2s ease-in-out infinite}.t1{animation:t1 3.2s ease-in-out infinite}.t2{animation:t2 3.2s ease-in-out infinite}.t3{animation:t3 3.2s ease-in-out infinite}
+@keyframes t0{0%{transform:translate(0,0);opacity:0}8%{opacity:1}30%{transform:translate(52px,0);opacity:1}38%,58%{opacity:0}66%{transform:translate(124px,0);opacity:1}100%{transform:translate(160px,-51px);opacity:1}}
+@keyframes t1{0%{transform:translate(0,0);opacity:0}8%{opacity:1}30%{transform:translate(52px,0);opacity:1}38%,58%{opacity:0}66%{transform:translate(124px,0);opacity:1}100%{transform:translate(160px,-17px);opacity:1}}
+@keyframes t2{0%{transform:translate(0,0);opacity:0}8%{opacity:1}30%{transform:translate(52px,0);opacity:1}38%,58%{opacity:0}66%{transform:translate(124px,0);opacity:1}100%{transform:translate(160px,17px);opacity:1}}
+@keyframes t3{0%{transform:translate(0,0);opacity:0}8%{opacity:1}30%{transform:translate(52px,0);opacity:1}38%,58%{opacity:0}66%{transform:translate(124px,0);opacity:1}100%{transform:translate(160px,51px);opacity:1}}
+.mpulse{animation:mpulse 1.6s ease-in-out infinite}
+@keyframes mpulse{50%{stroke:#5B9BFF}}
+
+
+
+a{color:#FF9A8C}
+.pk{animation:pkf 3.4s linear infinite}
+@keyframes pkf{0%{transform:translateX(0);opacity:0}8%,92%{opacity:1}100%{transform:translateX(900px);opacity:0}}
+.scnA{animation:scA .45s ease-out}.scnB{animation:scB .45s ease-out}
+@keyframes scA{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes scB{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.avbob{animation:bob 3.6s ease-in-out infinite}
+.eyes{transform-origin:center;animation:eyeb 4.2s infinite}
+@keyframes eyeb{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.15)}}
+.talk{transform-origin:center;animation:talk .24s steps(2) infinite}
+@keyframes talk{50%{transform:scaleY(.35)}}
+.cta{transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.simbtn{transition:transform .12s}
+.simbtn:active{transform:translateY(2px)}
+.stepb{transition:border-color .2s, background .2s, transform .2s}
+.stepb:hover{transform:translateY(-3px)}
+.barfill{transition:width .7s cubic-bezier(.2,.7,.2,1);animation:barin .9s ease-out}
+@keyframes barin{from{width:0}}
+.endtile{transition:transform .2s, border-color .2s}
+.endtile:hover{transform:translateY(-4px);border-color:#FF7A6A !important}
+.logrow{animation:scA .35s ease-out}
+.draw3{stroke-dasharray:700;stroke-dashoffset:700;animation:draw3 1.6s ease-out forwards}
+@keyframes draw3{to{stroke-dashoffset:0}}
+textarea:focus{outline:2px solid #FF7A6A}
+
+.drift{position:absolute;width:5px;height:5px;background:#FF7A6A;opacity:0;pointer-events:none;animation:drift 9s linear infinite}
+.drift:nth-of-type(2n){background:#5B9BFF}
+@keyframes drift{0%{transform:translateY(0);opacity:0}15%{opacity:.35}100%{transform:translateY(-480px);opacity:0}}
+.popin{animation:popin .6s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes popin{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+.shimmer{background:linear-gradient(110deg,rgba(91,124,255,0) 30%,rgba(91,124,255,.12) 50%,rgba(91,124,255,0) 70%) #0E1322;background-size:250% 100%;animation:popin .6s cubic-bezier(.2,.9,.3,1.3) both,shim 4s linear infinite}
+@keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
+.mon{animation:monidle 1.6s ease-in-out infinite;transform-origin:center bottom}
+@keyframes monidle{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-4px) scaleY(1.04)}}
+.mon.dead{animation:mondead .9s ease-out forwards}
+@keyframes mondead{0%{transform:none;opacity:1}30%{transform:translateX(-6px) rotate(-8deg)}60%{transform:translateX(6px) rotate(8deg)}100%{transform:translateY(10px) rotate(90deg) scale(.8);opacity:.45}}
+.bcard.hit{animation:shake .45s ease-out}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.stamp{animation:stamp .5s cubic-bezier(.2,.9,.3,1.4) .35s both;transform:rotate(-8deg)}
+@keyframes stamp{from{opacity:0;transform:scale(2.2) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(-8deg)}}
+.conf{position:absolute;top:-12px;width:7px;height:10px;opacity:0;animation:conf 3s linear infinite}
+@keyframes conf{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(560px) rotate(540deg);opacity:0}}
+.trophy{animation:trophy 2.2s ease-in-out infinite;transform-origin:center bottom}
+@keyframes trophy{0%,100%{transform:rotate(0)}20%{transform:rotate(-10deg) scale(1.08)}40%{transform:rotate(8deg)}60%{transform:rotate(0)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}.draw3{stroke-dashoffset:0}.popin{opacity:1}.conf,.drift{display:none}}
+
+.tdot{width:6px;height:6px;border-radius:50%;background:#A8B0C9;animation:dot 1.2s ease-in-out infinite}
+.siren{animation:pulse .9s steps(2) infinite}
+.winon{animation:winon .5s ease-out forwards}
+@keyframes winon{to{fill:#FF7A6A}}
+.sealspin{animation:spinr 12s linear infinite}
+@keyframes spinr{to{transform:rotate(360deg)}}
+.flipA{animation:flipA .6s ease-out}.flipB{animation:flipB .6s ease-out}
+@keyframes flipA{from{transform:rotateY(90deg)}to{transform:none}}
+@keyframes flipB{from{transform:rotateY(90deg)}to{transform:none}}
+.glowpulse{animation:glowp 2.6s ease-in-out infinite}
+@keyframes glowp{50%{filter:drop-shadow(0 0 14px rgba(180,140,255,.55))}}
+.ringon{stroke-dasharray:420;stroke-dashoffset:420;animation:draw3 1.4s ease-out forwards}
+.beat{transform-origin:60px 60px;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.zz{animation:flt 2.4s ease-out infinite}
+.vu span{display:block;width:5px;background:#4FE0E0;transform-origin:bottom;animation:eq .8s ease-in-out infinite}
+.vu span:nth-child(2){animation-duration:.6s}.vu span:nth-child(3){animation-duration:1s}
+.eq span{display:block;width:4px;background:currentColor;color:#4FE0E0;background:#4FE0E0;transform-origin:bottom;animation:eq .9s ease-in-out infinite}
+.eq span:nth-child(2){animation-duration:.7s}.eq span:nth-child(3){animation-duration:1.1s}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.partyon{animation:partyb .6s ease-in-out infinite alternate}
+@keyframes partyb{to{transform:translateY(-6px) scale(1.04)}}
+.spin{animation:spinr 3.2s linear infinite}
+.bubfill{animation:bubf .4s ease-out forwards}
+@keyframes bubf{to{background:#2A2410;color:#F4EEDF;border-color:#2A2410}}
+.shake1{animation:shake .45s ease-out}
+.stampin{animation:stamp .55s cubic-bezier(.2,.9,.3,1.4) .8s both}
+.mwave{transform-origin:center;animation:mwave 1s ease-in-out infinite}
+@keyframes mwave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.writein{animation:writein .9s steps(24) both;overflow:hidden;white-space:normal}
+@keyframes writein{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.tilefade{animation:tilef 3s ease-in-out infinite alternate}
+@keyframes tilef{from{opacity:.55}to{opacity:1}}
+.npulse{transform-origin:center;transform-box:fill-box;animation:npulse 2.4s ease-in-out infinite}
+@keyframes npulse{50%{transform:scale(1.5);fill:#FF8A7A}}
+.bub{position:absolute;bottom:4px;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.7);animation:bubr 1.6s ease-in infinite}
+@keyframes bubr{from{transform:translateY(0);opacity:1}to{transform:translateY(-110px);opacity:0}}
+.marker{background:linear-gradient(transparent 55%,rgba(79,209,197,.55) 55%) no-repeat;background-size:0 100%;animation:marker 1.2s ease-out .8s forwards}
+@keyframes marker{to{background-size:100% 100%}}
+.neon{text-shadow:0 0 10px rgba(124,255,138,.7);animation:neon 2.4s ease-in-out infinite}
+@keyframes neon{50%{text-shadow:0 0 22px rgba(124,255,138,1)}}
+.crt{background-image:linear-gradient(rgba(124,255,138,.04) 1px,transparent 1px);background-size:100% 4px}
+.coin{animation:coin 2.6s ease-in infinite;transform-box:fill-box}
+@keyframes coin{0%{transform:translateY(-40px);opacity:0}15%{opacity:1}70%{transform:translateY(105px);opacity:1}100%{transform:translateY(105px);opacity:0}}
+.coinA{animation:coinf .7s ease-out}.coinB{animation:coinf2 .7s ease-out}
+@keyframes coinf{from{transform:rotateY(0) translateY(0)}50%{transform:rotateY(540deg) translateY(-30px)}to{transform:rotateY(1080deg)}}
+@keyframes coinf2{from{transform:rotateY(0) translateY(0)}50%{transform:rotateY(540deg) translateY(-30px)}to{transform:rotateY(1080deg)}}
+.gavel.popin{animation:gavel .6s ease-out}
+@keyframes gavel{0%{transform:rotate(-40deg)}60%{transform:rotate(15deg)}100%{transform:none}}
+
+.flow{animation:flow 2.4s linear infinite}@keyframes flow{to{stroke-dashoffset:-20}}.read{animation:read 9s ease-in-out infinite}@keyframes read{0%,6%{transform:none}40%,100%{transform:translateY(33px)}}.hit{animation:hit 9s ease infinite both}@keyframes hit{0%,38%{opacity:0}44%,94%{opacity:1}100%{opacity:0}}.ans{animation:ans 9s ease infinite both}@keyframes ans{0%,50%{opacity:0;transform:translateX(-6px)}58%,94%{opacity:1;transform:none}100%{opacity:0}}
+.bt{height:44px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 16px;border:1px solid #2A3552;border-radius:10px;background:#121829;color:#E8ECF7!important;font:700 13px 'JetBrains Mono',monospace;text-decoration:none;white-space:nowrap}.bt:hover{border-color:#5B7CFF}.bt.sq{width:44px;padding:0;justify-content:center;font-size:18px}.bt.forte{background:#5B7CFF;border-color:#5B7CFF;color:#0A0D16!important}
+.mono{font:13px 'JetBrains Mono',monospace;color:#A8B0C9}
+@media (max-width:1099px){.migalha{display:none}.topo{flex-wrap:wrap}.sobre{order:2;overflow:visible!important}.sobre h1{font-size:38px!important}.palco{padding:18px!important;overflow:hidden!important;min-height:0}.palco h2{font-size:30px!important;line-height:34px!important}
+.caps{height:auto!important;gap:6px!important}.caps>div>div:first-child{display:none!important}.caps button{padding:0!important;text-align:center!important;font-size:0!important;height:44px!important}.caps button b{font-size:14px}
+.guia{height:auto!important;flex-wrap:wrap;gap:10px!important;position:sticky;bottom:0;background:#0A0D16;padding:10px 0;z-index:5}.guia>div:first-child{display:none!important}.guia>div:nth-child(2){flex:1 0 100%!important;padding:12px 16px!important}.guia>div:nth-child(2)>span{display:none}.guia p{font-size:15px!important;line-height:21px!important}.guia>div:last-child{width:100%!important;flex-direction:row-reverse!important}.guia button{flex:1;height:48px!important}
+.palco button{min-height:44px}}</style>
+<script>(function(){function f(){document.documentElement.style.setProperty('--z',Math.max(.76,Math.min(innerWidth/1600,innerHeight/920,1.7)))}f();addEventListener('resize',f)})()</script></head>
+<body><div id="app"><main style="padding:40px;color:#E8ECF7;font:18px/1.6 'Instrument Sans',sans-serif"><h1>Diário Aberto</h1><p>Agente de IA que responde perguntas sobre diários oficiais e mostra data, página e link da fonte.</p><p><a href="../index.html">Voltar aos projetos</a></p></main></div>
+<script type="module" src="diario-aberto.js"></script></body></html>
