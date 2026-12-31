@@ -6,7 +6,9 @@ import { ingles } from './ingles.mjs';
 const URL_DIARIO_SITE = 'https://micaeltoscano.github.io/diario-aberto/';
 
 const arteDiario = () => `<svg class="cn" role="img" aria-label="Uma pergunta, o diário sendo lido e a resposta com data e página" viewBox="18 40 394 112">
-<path d="M31 70h76v34h-58l-8 9v-9h-10z" fill="#182036" stroke="#5B7CFF"/><path d="M47.2 90.8V85.1H51.8V82H45.9V86.4H42.6V80.6H44.9V78.4H52.8V80.6H55.1V86.4H52.8V88.6H50.5V90.8ZM47.2 95.3V91.8H50.5V95.3Z" fill="#5B7CFF"/><rect x="61" y="80" width="36" height="5" fill="#8AA2FF"/><rect x="61" y="90" width="24" height="5" fill="#8AA2FF"/><path class="cn-fluxo" d="M114 88H146" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/><path class="cn-fluxo" d="M250 96H280" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/><rect x="164" y="48" width="80" height="88" fill="#141C33" stroke="#2A3552"/><rect x="159" y="51" width="80" height="88" fill="#141C33" stroke="#2A3552"/><rect x="154" y="54" width="80" height="88" fill="#E9ECF5"/><rect x="162" y="61" width="64" height="7" fill="#14182B"/><rect x="162" y="75" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="75" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="84" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="84" width="26" height="4" fill="#A9B2C9"/><rect x="162" y="93" width="26" height="4" fill="#A9B2C9"/><rect x="196" y="93" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="102" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="102" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="111" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="111" width="22" height="4" fill="#A9B2C9"/><rect x="162" y="120" width="22" height="4" fill="#A9B2C9"/><rect x="196" y="120" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="129" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="129" width="30" height="4" fill="#A9B2C9"/><rect class="cn-achado" x="193" y="99" width="37" height="16" fill="#FFC857"/><rect x="196" y="102" width="30" height="4" fill="#14182B"/><rect x="196" y="108.5" width="22" height="4" fill="#14182B"/><rect class="cn-leitura" x="150" y="72" width="88" height="3" fill="#FF5A47"/><g class="cn-resposta"><rect x="288" y="58" width="112" height="76" rx="8" fill="#182036" stroke="#7BE0B5"/><rect x="299" y="70" width="88" height="5" fill="#C9D1E8"/><rect x="299" y="81" width="74" height="5" fill="#C9D1E8"/><rect x="299" y="92" width="52" height="5" fill="#C9D1E8"/><rect x="277" y="104" width="134" height="22" rx="4" fill="#FFC857"/><text x="344" y="120" font-size="10.5" fill="#0A0D16" letter-spacing="-0.4" font-weight="700" text-anchor="middle">data + página</text></g>
+<path d="M31 70h76v34h-58l-8 9v-9h-10z" fill="#182036" stroke="#5B7CFF"/><path d="M47.2 90.8V85.1H51.8V82H45.9V86.4H42.6V80.6H44.9V78.4H52.8V80.6H55.1V86.4H52.8V88.6H50.5V90.8ZM47.2 95.3V91.8H50.5V95.3Z" fill="#5B7CFF"/><rect x="61" y="80" width="36" height="5" fill="#8AA2FF"/><rect x="61" y="90" width="24" height="5" fill="#8AA2FF"/><path class="cn-fluxo" d="M112 88H124" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/><path class="cn-fluxo" d="M226 96H242" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/><g transform="translate(-22 0)">
+<rect x="164" y="48" width="80" height="88" fill="#141C33" stroke="#2A3552"/><rect x="159" y="51" width="80" height="88" fill="#141C33" stroke="#2A3552"/><rect x="154" y="54" width="80" height="88" fill="#E9ECF5"/><rect x="162" y="61" width="64" height="7" fill="#14182B"/><rect x="162" y="75" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="75" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="84" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="84" width="26" height="4" fill="#A9B2C9"/><rect x="162" y="93" width="26" height="4" fill="#A9B2C9"/><rect x="196" y="93" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="102" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="102" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="111" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="111" width="22" height="4" fill="#A9B2C9"/><rect x="162" y="120" width="22" height="4" fill="#A9B2C9"/><rect x="196" y="120" width="30" height="4" fill="#A9B2C9"/><rect x="162" y="129" width="30" height="4" fill="#A9B2C9"/><rect x="196" y="129" width="30" height="4" fill="#A9B2C9"/><rect class="cn-achado" x="193" y="99" width="37" height="16" fill="#FFC857"/><rect x="196" y="102" width="30" height="4" fill="#14182B"/><rect x="196" y="108.5" width="22" height="4" fill="#14182B"/><rect class="cn-leitura" x="150" y="72" width="88" height="3" fill="#FF5A47"/></g>
+<g class="cn-resposta"><rect x="248" y="58" width="158" height="76" rx="8" fill="#182036" stroke="#7BE0B5"/><rect x="260" y="70" width="118" height="5" fill="#C9D1E8"/><rect x="260" y="81" width="96" height="5" fill="#C9D1E8"/><rect x="260" y="92" width="66" height="5" fill="#C9D1E8"/><rect x="256" y="104" width="142" height="22" rx="4" fill="#FFC857"/><text x="327" y="120" font-size="10.5" fill="#0A0D16" letter-spacing="-0.4" font-weight="700" text-anchor="middle">data + página</text></g>
 </svg>`;
 
 const arteConecta = () => `<svg class="cn" role="img" aria-label="Uma mensagem de cidadão vira um pedido com protocolo e aparece no mapa da prefeitura" viewBox="18 40 394 112">
@@ -14,25 +16,25 @@ const arteConecta = () => `<svg class="cn" role="img" aria-label="Uma mensagem d
 <rect class="cn-e1" x="41" y="76" width="54" height="5" fill="#7BE0B5"/>
 <rect class="cn-e1" x="41" y="86" width="40" height="5" fill="#7BE0B5" style="animation-delay:0.3s"/>
 <rect class="cn-e1" x="41" y="96" width="26" height="4" fill="#3A4A7A" style="animation-delay:0.6s"/>
-<path class="cn-fluxo" d="M114 88H146" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/>
-<rect x="154" y="54" width="80" height="84" fill="#E9ECF5"/>
-<rect x="162" y="61" width="64" height="7" fill="#14182B"/>
-<rect x="162" y="77" width="7" height="7" fill="#A9B2C9"/>
+<path class="cn-fluxo" d="M112 88H122" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="128" y="54" width="116" height="84" fill="#E9ECF5"/>
+<rect x="137" y="61" width="98" height="7" fill="#14182B"/>
+<rect x="137" y="77" width="7" height="7" fill="#A9B2C9"/>
 <g class="cn-e2">
-<rect x="162" y="77" width="7" height="7" fill="#5B7CFF"/><rect x="174" y="78.5" width="42" height="4" fill="#A9B2C9"/>
+<rect x="137" y="77" width="7" height="7" fill="#5B7CFF"/><rect x="150" y="78.5" width="62" height="4" fill="#A9B2C9"/>
 </g>
-<rect x="162" y="88" width="7" height="7" fill="#A9B2C9"/>
+<rect x="137" y="88" width="7" height="7" fill="#A9B2C9"/>
 <g class="cn-e2" style="animation-delay:0.35s">
-<rect x="162" y="88" width="7" height="7" fill="#5B7CFF"/><rect x="174" y="89.5" width="34" height="4" fill="#A9B2C9"/>
+<rect x="137" y="88" width="7" height="7" fill="#5B7CFF"/><rect x="150" y="89.5" width="50" height="4" fill="#A9B2C9"/>
 </g>
-<rect x="162" y="99" width="7" height="7" fill="#A9B2C9"/>
+<rect x="137" y="99" width="7" height="7" fill="#A9B2C9"/>
 <g class="cn-e2" style="animation-delay:0.7s">
-<rect x="162" y="99" width="7" height="7" fill="#5B7CFF"/><rect x="174" y="100.5" width="46" height="4" fill="#A9B2C9"/>
+<rect x="137" y="99" width="7" height="7" fill="#5B7CFF"/><rect x="150" y="100.5" width="70" height="4" fill="#A9B2C9"/>
 </g>
 <g class="cn-e2" style="animation-delay:1.1s">
-<rect x="146" y="112" width="96" height="22" rx="4" fill="#FFC857"/><text x="194" y="128" font-size="10.5" fill="#0A0D16" letter-spacing="-0.4" text-anchor="middle" font-weight="700">protocolo</text>
+<rect x="134" y="111" width="104" height="22" rx="4" fill="#FFC857"/><text x="186" y="127" font-size="10.5" fill="#0A0D16" letter-spacing="-0.4" text-anchor="middle" font-weight="700">protocolo</text>
 </g>
-<path class="cn-fluxo" d="M242 96H280" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/>
+<path class="cn-fluxo" d="M250 96H282" fill="none" stroke="#3A4A7A" stroke-width="2" stroke-dasharray="4 6"/>
 <rect x="288" y="58" width="112" height="76" rx="8" fill="#182036" stroke="#2A3552"/>
 <rect x="296" y="66" width="28" height="18" rx="2" fill="#2A3552"/>
 <rect x="330" y="66" width="34" height="18" rx="2" fill="#2A3552"/>
@@ -436,10 +438,12 @@ const renderCartao = (p) => `
     <span class="pcard-fmt">${p.fmt}</span>
   </div>
   <div class="arte">${p.arte()}</div>
-  <h3 class="pcard-tit">${p.nome}</h3>
-  <p class="pcard-frase">${p.frase}</p>
-  ${renderFicha(p.ficha)}
-  ${p.tags.length ? `<ul class="pcard-tags" aria-label="Tecnologias">${p.tags.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
+  <div class="pcard-corpo">
+    <h3 class="pcard-tit">${p.nome}</h3>
+    <p class="pcard-frase">${p.frase}</p>
+    ${renderFicha(p.ficha)}
+    ${p.tags.length ? `<ul class="pcard-tags" aria-label="Tecnologias">${p.tags.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
+  </div>
   <div class="pcard-acoes">
     ${p.siteUrl ? `<a class="btn-prim" href="${p.siteUrl}" target="_blank" rel="noopener noreferrer">Abrir o site</a>` : ''}
     <a class="${p.siteUrl ? 'btn-sec' : 'btn-prim'}" href="projetos/${p.slug}.html">Ver o passeio</a>
@@ -557,19 +561,19 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <div class="atributos">
         <div class="attr">
           <div class="attr-topo"><span class="attr-sigla c-int">INT</span><span class="attr-nome">IA Aplicada</span></div>
-          <div class="attr-stack">LangGraph · LangChain · Ollama</div>
+          <ul class="attr-tags" aria-label="Tecnologias"><li>LangGraph</li><li>LangChain</li><li>GraphRAG</li><li>Ollama</li></ul>
         </div>
         <div class="attr">
           <div class="attr-topo"><span class="attr-sigla c-eng">ENG</span><span class="attr-nome">Software</span></div>
-          <div class="attr-stack">Python · FastAPI · TypeScript · React</div>
+          <ul class="attr-tags" aria-label="Tecnologias"><li>Python</li><li>FastAPI</li><li>NestJS</li><li>TypeScript</li><li>React</li><li>Pytest</li></ul>
         </div>
         <div class="attr">
           <div class="attr-topo"><span class="attr-sigla c-data">DATA</span><span class="attr-nome">Dados &amp; ML</span></div>
-          <div class="attr-stack">Pandas · Scikit-learn · Keras · Neo4j</div>
+          <ul class="attr-tags" aria-label="Tecnologias"><li>Pandas</li><li>Scikit-learn</li><li>Keras</li><li>Neo4j</li></ul>
         </div>
         <div class="attr">
           <div class="attr-topo"><span class="attr-sigla c-sys">SYS</span><span class="attr-nome">Sistemas</span></div>
-          <div class="attr-stack">PostgreSQL · Redis · Celery · Docker · AWS</div>
+          <ul class="attr-tags" aria-label="Tecnologias"><li>PostgreSQL</li><li>SQLAlchemy</li><li>Redis</li><li>Celery</li><li>Docker</li><li>AWS</li><li>Git</li></ul>
         </div>
       </div>
 

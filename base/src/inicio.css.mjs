@@ -637,6 +637,7 @@ button{font-family:inherit}
 .pcard-ficha dd{margin:0;font-size:12.5px;line-height:1.3;color:#E8ECF7}
 .pcard-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px;flex-shrink:0}
 .pcard-tags li{font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1;padding:3px 6px;border:1px solid #2A3552;border-radius:6px;color:#A8B0C9;background:#0E1322}
+.pcard-corpo{display:flex;flex-direction:column;gap:inherit;min-width:0}
 .pcard-acoes{
   display:flex;
   gap:8px;
@@ -729,33 +730,69 @@ svg *{transform-box:fill-box}
 
 /* Encaixe no cartão */
 .arte{background:#0E1424;border-color:#2A3552}
-/* Largura dos cartões pela largura do carrossel: sempre sobra um pedaço do próximo,
-   para mostrar que há mais projetos. Até 1300px de carrossel: 2 cartões e ~30% do terceiro; acima: 3 e ~25%. */
+.attr-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
+.attr-tags li{font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1;padding:4px 6px;border:1px solid #2A3552;border-radius:6px;color:#C5CBE0;background:#121829}
+
+/* Computador: as duas colunas começam e terminam na mesma linha; os cartões ficam com toda a altura que sobra */
 @media (min-width:1100px){
-  /* Cartões com a altura do conteúdo (todos iguais ao mais alto); se faltar altura, a cena encolhe */
-  .carrossel{flex:0 1 auto;align-items:stretch}
-  /* O que sobra de altura fica dividido acima e abaixo do bloco de projetos */
-  .projetos{justify-content:center;padding-top:6px}
-  .projetos-topo{margin-bottom:4px}
-  .pcard{height:auto}
+  .direita{gap:24px}
+  .projetos{gap:12px}
+  /* Largura dos cartões pela largura do carrossel: sempre aparece um pedaço do próximo */
   .projetos{container-type:inline-size}
-  .pcard{--w:calc((100cqw - 28px) / 2.45);width:var(--w);min-width:0}
-  .pcard-destaque{width:calc(var(--w) * 1.25)}
+  .carrossel{
+    --w:calc((100cqw - 28px) / 2.45);
+    --pad:14px;
+    flex:1 1 auto;
+    display:grid;
+    grid-auto-flow:column;
+    grid-template-columns:calc(var(--w) * 1.25);
+    grid-auto-columns:var(--w);
+    /* Linhas comuns a todos os cartões (meta, cena, texto, botões): cenas da mesma altura, títulos e botões alinhados.
+       A cena cresce até o limite; o que ainda sobrar se divide entre as linhas. */
+    grid-template-rows:auto minmax(84px, calc((var(--w) - 2 * var(--pad)) * var(--ar, .44))) auto auto;
+    align-content:space-between;
+    column-gap:14px;
+    row-gap:10px;
+    /* a barra de rolagem fica no respiro de baixo da página, para os cartões terminarem junto com o stats.md */
+    padding-bottom:10px;
+    margin-bottom:-10px;
+  }
+  .pcard,.pcard-destaque{
+    width:auto;
+    min-width:0;
+    height:auto;
+    padding:var(--pad);
+    display:grid;
+    grid-row:1 / span 4;
+    grid-template-rows:subgrid;
+    row-gap:inherit;
+  }
+  .pcard > *{margin:0}
+  .pcard-meta{grid-row:1;align-self:start}
+  .arte{grid-row:2;align-self:stretch;height:auto;aspect-ratio:auto;min-height:0}
+  .pcard-corpo{grid-row:3;align-self:stretch}
+  .pcard-acoes{grid-row:4;align-self:end}
+  /* Cartão com menos texto: a sobra se divide entre os blocos, em vez de ficar toda antes dos botões */
+  .pcard-corpo > *{margin:0 0 auto}
+  .pcard-corpo{gap:8px}
+  .pcard-ficha div{grid-template-columns:72px minmax(0,1fr)}
+  .pcard-ficha dd{line-height:1.27}
+
+  /* Coluna esquerda: caixas de atributos com o conteúdo no topo e só a altura do conteúdo */
+  /* A sobra de altura vai primeiro para a área da foto (até um limite); o resto vira vãos iguais entre os blocos */
+  .perfil{justify-content:space-between}
+  .heroi-perfil{flex:1 1 auto;min-height:auto;max-height:250px}
+  .atributos{flex:0 0 auto;grid-auto-rows:auto}
+  .attr{justify-content:flex-start;gap:8px;padding:10px 11px}
+  .attr-sigla{font-size:21px}
+  .attr-nome{font-size:13.5px}
 }
 @container (min-width:1300px){
-  .pcard{--w:calc((100cqw - 42px) / 3.4)}
+  .carrossel{--w:calc((100cqw - 42px) / 3.4)}
 }
 /* Carrossel estreito (telas de 1100 a 1300px): cartões maiores, para a cena não ficar miúda */
 @container (max-width:860px){
-  .pcard{--w:calc((100cqw - 14px) / 1.6)}
-  .pcard-destaque{width:var(--w)}
-}
-@media (min-width:1100px){
-  /* Mesma altura de cena em todos os cartões (vem da largura de um cartão comum): títulos alinhados */
-  .arte{height:calc((var(--w) - 30px) * var(--ar, 0.38))}
-  /* Se um cartão tem menos texto, a sobra se divide entre os blocos em vez de ficar antes dos botões */
-  .pcard-tit,.pcard-frase,.pcard-ficha,.pcard-tags{margin-bottom:auto}
-  .pcard-acoes{margin-top:0}
+  .carrossel{--w:calc((100cqw - 14px) / 1.6);grid-template-columns:var(--w)}
 }
 
 /* Ajuste fino para telas de menor altura como 1280x720 */
@@ -782,7 +819,6 @@ svg *{transform-box:fill-box}
   .btn-prim,.btn-sec{height:36px}
   /* Abaixo de 750px de altura a página pode rolar um pouco: a cena nunca fica minúscula */
   .pagina{height:auto;min-height:100vh;overflow:visible}
-  .carrossel{flex:none}
   .arte{min-height:112px}
 }
 
@@ -862,6 +898,10 @@ svg *{transform-box:fill-box}
   .pcard-acoes{
     flex-wrap:wrap;
   }
+  /* No celular, as tecnologias dos atributos ficam como texto corrido, como antes */
+  .attr-tags{gap:0 6px}
+  .attr-tags li{border:0;background:none;padding:0;line-height:1.35;color:#A8B0C9}
+  .attr-tags li+li::before{content:"· ";color:#A8B0C9}
   .btn-prim,.btn-sec{
     min-height:44px;
   }
@@ -901,24 +941,53 @@ svg *{transform-box:fill-box}
   .conversar-tit{display:none}
 }
 
+/* Telas de 861px de altura para cima (1440x900): links.sh e agora.log ~20% mais altos, tudo proporcional */
+@media (min-width:1100px) and (min-height:861px){
+  .painel{padding:17px 20px;gap:13px}
+  .etiqueta-painel{font-size:13.5px}
+  .links-grade{gap:12px}
+  .ltile{height:90px;gap:6px}
+  .ltile svg{width:27px;height:27px}
+  .ltile-nome{font-size:15px}
+  .ltile-sub{font-size:13px}
+  .conversar{min-height:50px;padding:6px 6px 6px 14px;gap:11px}
+  .conversar-tit{font-size:16.5px}
+  .conversar-mail{font-size:13px}
+  .conversar-btn{height:38px;padding:0 14px;font-size:13px}
+  .log-lista{font-size:13.5px;gap:10px}
+  .cursor{height:16px;width:8px}
+  .agora-painel{width:clamp(250px,23.5vw,380px)}
+  /* Coluna esquerda */
+  .bio{font-size:14.5px;line-height:1.5}
+  .attr-tags li{font-size:12.5px}
+}
+/* Telas altas (1920x1080): cena e textos maiores */
 @media (min-width:1600px) and (min-height:1000px){
-  .arte{--ar:0.47}
-  .pcard{padding:18px;gap:12px}
-  .pcard-tit{font-size:26px}
-  .pcard-destaque .pcard-tit{font-size:28px}
-  .pcard-frase{font-size:15.5px}
-  .pcard-ficha{gap:7px;padding-top:10px}
-  .pcard-ficha div{grid-template-columns:96px minmax(0,1fr)}
-  .pcard-ficha dt{font-size:13px}
-  .pcard-ficha dd{font-size:14.5px}
-  .pcard-tags li{font-size:13px;padding:4px 8px}
-  .btn-prim,.btn-sec{height:46px;font-size:14px}
+  .carrossel{--pad:18px;--ar:.5;row-gap:12px}
+  .pcard-corpo{gap:11px}
+  .pcard-tit{font-size:28px}
+  .pcard-destaque .pcard-tit{font-size:30px}
+  .pcard-frase{font-size:17px}
+  .pcard-ficha{gap:8px;padding-top:11px}
+  .pcard-ficha div{grid-template-columns:104px minmax(0,1fr)}
+  .pcard-ficha dt{font-size:14px}
+  .pcard-ficha dd{font-size:16px}
+  .pcard-tags li{font-size:14px;padding:5px 9px}
+  .btn-prim,.btn-sec{height:48px;font-size:14.5px}
+  .bio{font-size:16px}
+  .attr{padding:12px 13px}
+  .attr-sigla{font-size:24px}
+  .attr-nome{font-size:15px}
+  .attr-tags li{font-size:13.5px;padding:5px 8px}
+}
+/* 2560x1440 (e maiores): a mesma composição de 1920x1080, ampliada por inteiro */
+@media (min-width:2400px) and (min-height:1300px){
+  .pagina{zoom:1.3333;height:calc(100vh / 1.3333)}
 }
 
-/* Telas de até 860px de altura (1440x780): caixa da cena justa ao desenho e textos mais compactos, para caber sem rolar */
+/* Telas de até 860px de altura (1440x780): textos dos cartões mais compactos, para caber sem rolar */
 @media (min-width:1100px) and (max-height:860px){
-  .arte{--ar:0.31}
-  .pcard{padding:12px;gap:7px}
+  .carrossel{--pad:12px;--ar:.34;row-gap:7px}
   .pcard-tit{font-size:20px}
   .pcard-destaque .pcard-tit{font-size:22px}
   .pcard-frase{font-size:12.5px;line-height:1.35}
@@ -926,11 +995,6 @@ svg *{transform-box:fill-box}
   .pcard-ficha dd{font-size:12px;line-height:1.28}
   .pcard-tags li{padding:2px 5px}
   .btn-prim,.btn-sec{height:36px}
-}
-@media (min-width:1100px) and (max-height:800px){
-  .arte{--ar:0.27}
-}
-@media (min-width:1400px) and (max-height:800px){
-  .arte{--ar:0.29}
+  .direita{gap:16px}
 }
 `;
