@@ -7,16 +7,62 @@
   const TIMEOUT_SAUDE_MS = 5000;
   const TIMEOUT_PERGUNTA_MS = 30000;
 
-  const SUGESTOES = [
-    'O que o Micael faz hoje?',
-    'Qual é o projeto principal dele?',
-    'Com quais ferramentas ele trabalha?',
-    'Ele está procurando vaga?',
-  ];
+  const EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
 
-  const MSG_AVISO_IA = 'Respostas geradas por IA a partir de documentos do Micael. Podem conter erros.';
-  const MSG_ERRO_GENERICO = 'Não consegui obter uma resposta agora. Tente novamente em instantes.';
-  const MSG_LIMITE_PADRAO = 'O limite de perguntas foi atingido por agora. Tente novamente mais tarde.';
+  const T = {
+    pt: {
+      sugestoes: [
+        'O que o Micael faz hoje?',
+        'Qual é o projeto principal dele?',
+        'Com quais ferramentas ele trabalha?',
+        'Ele está procurando vaga?',
+      ],
+      avisoIA: 'Respostas geradas por IA a partir de documentos do Micael. Podem conter erros.',
+      erroGenerico: 'Não consegui obter uma resposta agora. Tente novamente em instantes.',
+      limitePadrao: 'O limite de perguntas foi atingido por agora. Tente novamente mais tarde.',
+      papelAssistente: 'Assistente de IA',
+      papelUsuario: 'Você',
+      papelAviso: 'Aviso',
+      papelErro: 'Erro',
+      fontePrefixo: 'Fonte: ',
+      tentarDeNovo: 'Tentar de novo',
+      carregando: 'procurando nos documentos…',
+      subtitulo: 'Assistente de IA do Micael',
+      fecharChat: 'Fechar chat',
+      sugestoesTitulo: 'Perguntas sugeridas:',
+      suaPergunta: 'Sua pergunta',
+      placeholder: 'Pergunte sobre projetos, experiência ou ferramentas…',
+      enviar: 'Enviar',
+      dica: 'Enter envia · Shift+Enter quebra linha',
+    },
+    en: {
+      sugestoes: [
+        'What does Micael do today?',
+        'What is his main project?',
+        'Which tools does he work with?',
+        'Is he looking for a job?',
+      ],
+      avisoIA: "AI-generated answers based on Micael's documents. They may contain mistakes.",
+      erroGenerico: "I couldn't get an answer right now. Please try again in a moment.",
+      limitePadrao: 'The question limit has been reached for now. Please try again later.',
+      papelAssistente: 'AI assistant',
+      papelUsuario: 'You',
+      papelAviso: 'Notice',
+      papelErro: 'Error',
+      fontePrefixo: 'Source: ',
+      tentarDeNovo: 'Try again',
+      carregando: 'searching the documents…',
+      subtitulo: "Micael's AI assistant",
+      fecharChat: 'Close chat',
+      sugestoesTitulo: 'Suggested questions:',
+      suaPergunta: 'Your question',
+      placeholder: 'Ask about projects, experience or tools…',
+      enviar: 'Send',
+      dica: 'Enter sends · Shift+Enter adds a line',
+    },
+  };
+
+  const TXT = T[EN ? 'en' : 'pt'];
 
   const historico = [];
   let apiBase = '';
@@ -95,17 +141,17 @@
   function adicionarMensagem(papel, texto, opcoes) {
     const opts = opcoes || {};
     let classe = 'chat-msg chat-msg-assistente';
-    let rotulo = 'Assistente de IA';
+    let rotulo = TXT.papelAssistente;
 
     if (papel === 'usuario') {
       classe = 'chat-msg chat-msg-usuario';
-      rotulo = 'Você';
+      rotulo = TXT.papelUsuario;
     } else if (papel === 'aviso') {
       classe = 'chat-msg chat-msg-aviso';
-      rotulo = 'Aviso';
+      rotulo = TXT.papelAviso;
     } else if (papel === 'erro') {
       classe = 'chat-msg chat-msg-erro';
-      rotulo = 'Erro';
+      rotulo = TXT.papelErro;
     }
 
     const item = criar('div', classe);
@@ -117,7 +163,7 @@
       for (let i = 0; i < opts.fontes.length; i++) {
         const titulo = String(opts.fontes[i] || '').trim();
         if (titulo) {
-          boxFontes.appendChild(criar('span', 'chat-fonte', 'Fonte: ' + titulo));
+          boxFontes.appendChild(criar('span', 'chat-fonte', TXT.fontePrefixo + titulo));
         }
       }
       if (boxFontes.childNodes.length > 0) {
@@ -126,7 +172,7 @@
     }
 
     if (typeof opts.aoTentar === 'function') {
-      const btnTentar = criar('button', 'chat-tentar', 'Tentar de novo');
+      const btnTentar = criar('button', 'chat-tentar', TXT.tentarDeNovo);
       btnTentar.type = 'button';
       btnTentar.addEventListener('click', () => {
         if (enviando) return;
@@ -149,7 +195,7 @@
       pontos.appendChild(criar('span', 'chat-ponto'));
     }
     box.appendChild(pontos);
-    box.appendChild(document.createTextNode('procurando nos documentos…'));
+    box.appendChild(document.createTextNode(TXT.carregando));
     elementos.lista.appendChild(box);
     rolarParaFim();
     return box;
@@ -221,15 +267,15 @@
 
       if (resposta.status === 429) {
         const msgLimite =
-          dados && typeof dados.erro === 'string' && dados.erro.trim()
+          !EN && dados && typeof dados.erro === 'string' && dados.erro.trim()
             ? dados.erro.trim()
-            : MSG_LIMITE_PADRAO;
+            : TXT.limitePadrao;
         adicionarMensagem('aviso', msgLimite);
         return;
       }
 
       if (!resposta.ok || !dados || typeof dados.resposta !== 'string') {
-        adicionarMensagem('erro', MSG_ERRO_GENERICO, {
+        adicionarMensagem('erro', TXT.erroGenerico, {
           aoTentar: () => enviarPergunta(pergunta, { reenvio: true }),
         });
         return;
@@ -243,7 +289,7 @@
       registrarHistorico('assistente', textoResposta);
     } catch (_) {
       carregando.remove();
-      adicionarMensagem('erro', MSG_ERRO_GENERICO, {
+      adicionarMensagem('erro', TXT.erroGenerico, {
         aoTentar: () => enviarPergunta(pergunta, { reenvio: true }),
       });
     } finally {
@@ -315,20 +361,20 @@
     const tituloGrupo = criar('div', 'chat-titulo-grupo');
     const titulo = criar('h2', 'chat-titulo', 'chat.sh');
     titulo.id = 'chat-titulo';
-    const subtitulo = criar('p', 'chat-subtitulo', 'Assistente de IA do Micael');
+    const subtitulo = criar('p', 'chat-subtitulo', TXT.subtitulo);
     tituloGrupo.appendChild(titulo);
     tituloGrupo.appendChild(subtitulo);
 
     const btnFechar = criar('button', 'chat-fechar', '×');
     btnFechar.type = 'button';
-    btnFechar.setAttribute('aria-label', 'Fechar chat');
+    btnFechar.setAttribute('aria-label', TXT.fecharChat);
     btnFechar.addEventListener('click', fecharChat);
 
     cabecalho.appendChild(tituloGrupo);
     cabecalho.appendChild(btnFechar);
 
     // Aviso fixo
-    const aviso = criar('p', 'chat-aviso', MSG_AVISO_IA);
+    const aviso = criar('p', 'chat-aviso', TXT.avisoIA);
 
     // Corpo com lista aria-live e sugestões
     const corpo = criar('div', 'chat-corpo');
@@ -337,9 +383,9 @@
     lista.setAttribute('aria-relevant', 'additions text');
 
     const sugestoes = criar('div', 'chat-sugestoes');
-    sugestoes.appendChild(criar('p', 'chat-sugestoes-titulo', 'Perguntas sugeridas:'));
-    for (let i = 0; i < SUGESTOES.length; i++) {
-      const textoSug = SUGESTOES[i];
+    sugestoes.appendChild(criar('p', 'chat-sugestoes-titulo', TXT.sugestoesTitulo));
+    for (let i = 0; i < TXT.sugestoes.length; i++) {
+      const textoSug = TXT.sugestoes[i];
       const btnSug = criar('button', 'chat-sugestao', textoSug);
       btnSug.type = 'button';
       btnSug.addEventListener('click', () => {
@@ -354,7 +400,7 @@
     // Formulário
     const form = criar('form', 'chat-form');
     const rotuloLinha = criar('div', 'chat-rotulo-linha');
-    const rotulo = criar('label', 'chat-rotulo', 'Sua pergunta');
+    const rotulo = criar('label', 'chat-rotulo', TXT.suaPergunta);
     rotulo.setAttribute('for', 'chat-campo');
     const contador = criar('span', 'chat-contador', '0/' + LIMITE_PERGUNTA);
     contador.setAttribute('aria-live', 'off');
@@ -367,15 +413,15 @@
     campo.name = 'pergunta';
     campo.rows = 2;
     campo.maxLength = LIMITE_PERGUNTA;
-    campo.placeholder = 'Pergunte sobre projetos, experiência ou ferramentas…';
+    campo.placeholder = TXT.placeholder;
 
-    const enviar = criar('button', 'chat-enviar', 'Enviar');
+    const enviar = criar('button', 'chat-enviar', TXT.enviar);
     enviar.type = 'submit';
 
     entradaLinha.appendChild(campo);
     entradaLinha.appendChild(enviar);
 
-    const dica = criar('p', 'chat-dica', 'Enter envia · Shift+Enter quebra linha');
+    const dica = criar('p', 'chat-dica', TXT.dica);
 
     form.appendChild(rotuloLinha);
     form.appendChild(entradaLinha);

@@ -7,6 +7,7 @@ const ler = f => fs.readFileSync(new URL(f, import.meta.url));
 const foto = fs.existsSync(new URL('foto.jpg', import.meta.url));
 export const pages = {
   'index.html': inicio({ api, foto }),
+  'en.html': inicio({ api, foto, lang: 'en' }),
   'icone.svg': ler('icone.svg'),
   'compartilhar.png': ler('compartilhar.png'),
   'chat.js': ler('chat.js'),

@@ -1,6 +1,7 @@
 // Página inicial do site: exporta inicio({ api }) retornando o HTML completo.
-import { cabeca, botaoChat, rodape, EMAIL, LINKS } from './comum.mjs';
+import { cabeca, botaoChat, rodape, EMAIL, LINKS, SITE } from './comum.mjs';
 import { inicioCss } from './inicio.css.mjs';
+import { ingles } from './ingles.mjs';
 
 const URL_DIARIO_SITE = 'https://micaeltoscano.github.io/diario-aberto/';
 
@@ -441,12 +442,12 @@ const scriptCarrossel = `
     var pri = total, ult = 1;
     for(var i=0;i<total;i++){
       var r = cards[i].getBoundingClientRect();
-      if(r.right > tl + 24 && r.left < tr - 24){
+      if(r.left >= tl - 24 && r.right <= tr + 24){
         if(i+1 < pri) pri = i+1;
         if(i+1 > ult) ult = i+1;
       }
     }
-    if(pri > ult) { pri = 1; ult = Math.min(3, total); }
+    if(pri > ult) { pri = 1; ult = Math.min(2, total); }
     cont.textContent = pri + '–' + ult + ' de ' + total;
   }
   prev.addEventListener('click', function(){ trilha.scrollBy({ left: -passo(), behavior: 'smooth' }); });
@@ -461,7 +462,7 @@ const scriptCarrossel = `
 })();
 `;
 
-export const inicio = ({ api = '', foto = false } = {}) => `<!DOCTYPE html>
+const paginaPt = ({ api, foto }) => `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 ${cabeca({
@@ -470,6 +471,15 @@ ${cabeca({
   caminho: '',
   api,
 })}
+<link rel="alternate" hreflang="pt-BR" href="${SITE}">
+<link rel="alternate" hreflang="en" href="${SITE}en">
+<link rel="alternate" hreflang="x-default" href="${SITE}">
+<script>
+/* Lembra o idioma escolhido. Quem nunca escolheu fica no português. */
+(function(){try{var en=document.documentElement.lang==='en',q=localStorage.getItem('idioma');
+if(!en&&q==='en'&&!/[?&]pt(=|&|$)/.test(location.search))location.replace('en');}catch(e){}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.idioma a');if(a)try{localStorage.setItem('idioma',a.lang==='en'?'en':'pt')}catch(_){}});})();
+</script>
 <style>${inicioCss}</style>
 </head>
 <body>
@@ -477,6 +487,7 @@ ${cabeca({
   <header class="topo">
     <span class="local">micael / profissional</span>
     <div class="topo-dir">
+      <nav class="idioma" aria-label="Idioma"><a href="./" hreflang="pt-BR" lang="pt-BR" aria-current="page">PT</a><a href="en" hreflang="en" lang="en">EN</a></nav>
       <span class="local">João Pessoa, PB · UFPB</span>
       ${botaoChat('bt-chat')}
     </div>
@@ -584,7 +595,7 @@ ${cabeca({
             <span class="projetos-dica">passeios interativos</span>
           </div>
           <div class="controles">
-            <span class="contador" id="contador-projetos">1–3 de 9</span>
+            <span class="contador" id="contador-projetos">1–2 de 9</span>
             <button type="button" class="seta-btn" id="btn-prev" aria-label="Projetos anteriores" disabled>
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
             </button>
@@ -605,3 +616,11 @@ ${cabeca({
 ${rodape()}
 </body>
 </html>`;
+
+export const inicio = ({ api = '', foto = false, lang = 'pt' } = {}) => {
+  const html = paginaPt({ api, foto });
+  if (lang !== 'en') return html;
+  return ingles(html.split(`href="${SITE}"><meta property="og:type"`).join(`href="${SITE}en"><meta property="og:type"`)
+    .replace(`<link rel="canonical" href="${SITE}">`, `<link rel="canonical" href="${SITE}en">`)
+    .replace(`<meta property="og:url" content="${SITE}">`, `<meta property="og:url" content="${SITE}en">`));
+};

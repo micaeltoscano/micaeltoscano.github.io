@@ -63,6 +63,11 @@ button{font-family:inherit}
   gap:12px;
   min-width:0;
 }
+.idioma{display:flex;border:1px solid #2A3552;border-radius:8px;overflow:hidden;flex-shrink:0}
+.idioma a{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:1px;color:#A8B0C9;text-decoration:none;padding:5px 9px;line-height:1.2}
+.idioma a:hover{color:#F4F6FC;background:#1A223A}
+.idioma a[aria-current]{background:#5B7CFF;color:#0A0D16}
+.idioma a:focus-visible{outline:2px solid #8FA5FF;outline-offset:-2px}
 .local{
   font-family:'JetBrains Mono',monospace;
   font-size:12.5px;
@@ -710,7 +715,16 @@ svg *{transform-box:fill-box}
 
 /* Encaixe no cartão */
 .arte{background:#0E1424;border-color:#2A3552}
-@media (min-width:1100px){.pcard{width:clamp(350px,27vw,400px)}.pcard-destaque{width:clamp(390px,31vw,470px)}}
+/* Largura dos cartões pela largura do carrossel: sempre sobra um pedaço do próximo,
+   para mostrar que há mais projetos. Até 1300px de carrossel: 2 cartões e ~30% do terceiro; acima: 3 e ~25%. */
+@media (min-width:1100px){
+  .projetos{container-type:inline-size}
+  .pcard{--w:calc((100cqw - 28px) / 2.45);width:var(--w);min-width:0}
+  .pcard-destaque{width:calc(var(--w) * 1.15)}
+}
+@container (min-width:1300px){
+  .pcard{--w:calc((100cqw - 42px) / 3.4)}
+}
 
 /* Ajuste fino para telas de menor altura como 1280x720 */
 @media (min-width:1100px) and (max-height:750px){
