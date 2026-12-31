@@ -131,25 +131,12 @@ def _cliente_bedrock() -> Any:
     return _bedrock
 
 
-# TEMPORÁRIO (31/12/2026): limite por IP maior só no Lambda real, para a bateria de
-# perguntas de teste. Expira sozinho às 15h de Fortaleza; será revertido em seguida.
-_LIMITE_IP_TEMPORARIO = 60
-_EXPIRA_LIMITE_TEMPORARIO = 1798740000
-
-
-def _limite_ip_hora() -> int:
-    base = int(os.environ.get("LIMITE_IP_HORA", "20"))
-    if os.environ.get("AWS_LAMBDA_FUNCTION_NAME") and time.time() < _EXPIRA_LIMITE_TEMPORARIO:
-        return max(base, _LIMITE_IP_TEMPORARIO)
-    return base
-
-
 def _config() -> dict[str, Any]:
     return {
         "balde": os.environ.get("BALDE", ""),
         "tabela": os.environ.get("TABELA", ""),
         "sal_ip": os.environ.get("SAL_IP", ""),
-        "limite_ip_hora": _limite_ip_hora(),
+        "limite_ip_hora": int(os.environ.get("LIMITE_IP_HORA", "20")),
         "limite_dia": int(os.environ.get("LIMITE_DIA", "300")),
         "teto_diario_usd": float(os.environ.get("TETO_DIARIO_USD", "0.10")),
     }
