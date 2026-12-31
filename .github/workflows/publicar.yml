@@ -1,0 +1,198 @@
+# Publica o site estático no GitHub Pages e atualiza a API no AWS Lambda.
+# Fluxo:
+#   decidir -> pula execuções agendadas se o chat já estiver ativo no site
+#   testar  -> build do site (base/) e testes da API (api/)
+#   api     -> publica principal.py no Lambda e valida /saude (pode falhar sem travar o site)
+#   montar  -> gera o artefato do Pages com API_URL (ou sem chat se a API falhar)
+#   deploy  -> publica o artefato no GitHub Pages (sem acesso à AWS)
+
+name: Publicar site e API
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  decidir:
+    name: Decidir se deve continuar
+    runs-on: ubuntu-latest
+    outputs:
+      seguir: ${{ steps.verificar.outputs.seguir }}
+    steps:
+      - name: Verificar se o chat já está ligado
+        id: verificar
+        env:
+          EVENTO: ${{ github.event_name }}
+        run: |
+          if [ "$EVENTO" = "schedule" ]; then
+            if pagina="$(curl -fsSL --max-time 20 "https://micaeltoscano.github.io/")"; then
+              case "$pagina" in
+                *'name="micael-api"'*)
+                  echo "Chat já ativo no site publicado; encerrando agendamento."
+                  echo "seguir=false" >> "$GITHUB_OUTPUT"
+                  exit 0
+                  ;;
+              esac
+            fi
+          fi
+          echo "seguir=true" >> "$GITHUB_OUTPUT"
+
+  testar:
+    name: Testar site e API
+    needs: decidir
+    if: needs.decidir.outputs.seguir == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Configurar Node 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: base/package-lock.json
+
+      - name: Instalar dependências e gerar o site
+        working-directory: base
+        run: |
+          npm ci
+          npm run build
+
+      - name: Configurar Python 3.13
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Instalar dependências de teste e rodar pytest
+        run: |
+          python -m pip install -r api/requirements-dev.txt
+          pytest -q api
+
+  api:
+    name: Publicar API no Lambda
+    needs: testar
+    runs-on: ubuntu-latest
+    # Sem environment: para manter o subject OIDC esperado pela função IAM na AWS.
+    permissions:
+      contents: read
+      id-token: write
+    continue-on-error: true
+    outputs:
+      endereco: ${{ steps.saude.outputs.endereco }}
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Autenticar na AWS via OIDC
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::229521609508:role/micael-site-deploy
+          aws-region: us-east-1
+
+      - name: Empacotar principal.py
+        run: cd api && zip -X -j ../funcao.zip principal.py
+
+      - name: Atualizar código do Lambda
+        run: |
+          aws lambda update-function-code \
+            --function-name micael-site-api \
+            --zip-file fileb://funcao.zip \
+            --query LastUpdateStatus
+
+      - name: Aguardar atualização do Lambda
+        run: aws lambda wait function-updated-v2 --function-name micael-site-api
+
+      - name: Obter endereço e testar /saude
+        id: saude
+        run: |
+          URL="$(aws lambda get-function-url-config \
+            --function-name micael-site-api \
+            --query FunctionUrl \
+            --output text)"
+          URL="${URL%/}"
+
+          if [ -z "$URL" ]; then
+            echo "endereco=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Sem ::add-mask:: aqui: saída com valor mascarado é descartada pelo GitHub
+          # e o site seria montado sem chat. O endereço não é impresso no log.
+          ok=false
+          for tentativa in 1 2 3; do
+            if curl -fsS --max-time 20 "${URL}/saude" > /dev/null; then
+              ok=true
+              break
+            fi
+            if [ "$tentativa" -lt 3 ]; then
+              sleep 5
+            fi
+          done
+
+          if [ "$ok" = true ]; then
+            echo "endereco=${URL}" >> "$GITHUB_OUTPUT"
+            echo "API respondeu em /saude."
+          else
+            echo "endereco=" >> "$GITHUB_OUTPUT"
+            echo "API não respondeu em /saude após 3 tentativas."
+          fi
+
+  montar:
+    name: Montar artefato do site
+    needs: [testar, api]
+    # No agendamento, não publica se a API continuar indisponível (endereço vazio).
+    if: always() && needs.testar.result == 'success' && (github.event_name != 'schedule' || needs.api.outputs.endereco != '')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Configurar Node 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: base/package-lock.json
+
+      - name: Instalar dependências e gerar site final
+        working-directory: base
+        env:
+          API_URL: ${{ needs.api.outputs.endereco }}
+        run: |
+          npm ci
+          npm run build
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Enviar artefato do Pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: base/site
+
+  deploy:
+    name: Publicar no GitHub Pages
+    needs: montar
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
