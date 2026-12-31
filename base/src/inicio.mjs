@@ -2,6 +2,7 @@
 import { cabeca, botaoChat, rodape, EMAIL, LINKS, SITE } from './comum.mjs';
 import { inicioCss } from './inicio.css.mjs';
 import { ingles } from './ingles.mjs';
+import { createHash } from 'node:crypto';
 
 const URL_DIARIO_SITE = 'https://micaeltoscano.github.io/diario-aberto/';
 
@@ -507,7 +508,7 @@ ${cabeca({
 <script>
 /* Lembra o idioma escolhido. Quem nunca escolheu fica no português. */
 (function(){try{var en=document.documentElement.lang==='en',q=localStorage.getItem('idioma');
-if(!en&&q==='en'&&!/[?&]pt(=|&|$)/.test(location.search))location.replace('en');}catch(e){}
+if(!en&&q==='en'&&!/[?&]pt(=|&|$)/.test(location.search))location.replace('en?v=__V__');}catch(e){}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.idioma a');if(a)try{localStorage.setItem('idioma',a.lang==='en'?'en':'pt')}catch(_){}});})();
 </script>
 <style>${inicioCss}</style>
@@ -517,7 +518,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <header class="topo">
     <span class="local">micael / profissional</span>
     <div class="topo-dir">
-      <nav class="idioma" aria-label="Idioma"><a href="./" hreflang="pt-BR" lang="pt-BR" aria-current="page">PT</a><a href="en" hreflang="en" lang="en">EN</a></nav>
+      <nav class="idioma" aria-label="Idioma"><a href="./?v=__V__" hreflang="pt-BR" lang="pt-BR" aria-current="page">PT</a><a href="en?v=__V__" hreflang="en" lang="en">EN</a></nav>
       <span class="local">João Pessoa, PB · UFPB</span>
       ${botaoChat('bt-chat')}
     </div>
@@ -656,10 +657,14 @@ ${rodape()}
 </body>
 </html>`;
 
+const paginaLang = (html, lang) => lang !== 'en' ? html : ingles(html.split(`href="${SITE}"><meta property="og:type"`).join(`href="${SITE}en"><meta property="og:type"`)
+  .replace(`<link rel="canonical" href="${SITE}">`, `<link rel="canonical" href="${SITE}en">`)
+  .replace(`<meta property="og:url" content="${SITE}">`, `<meta property="og:url" content="${SITE}en">`));
+
+// O seletor PT/EN aponta para "en?v=<versão>" e "./?v=<versão>": a versão muda quando as páginas mudam,
+// então o navegador não mostra uma cópia antiga guardada (o GitHub Pages guarda por 10 minutos).
 export const inicio = ({ api = '', foto = false, lang = 'pt' } = {}) => {
-  const html = paginaPt({ api, foto });
-  if (lang !== 'en') return html;
-  return ingles(html.split(`href="${SITE}"><meta property="og:type"`).join(`href="${SITE}en"><meta property="og:type"`)
-    .replace(`<link rel="canonical" href="${SITE}">`, `<link rel="canonical" href="${SITE}en">`)
-    .replace(`<meta property="og:url" content="${SITE}">`, `<meta property="og:url" content="${SITE}en">`));
+  const pt = paginaPt({ api, foto });
+  const v = createHash('sha256').update(pt).update(paginaLang(pt, 'en')).digest('hex').slice(0, 10);
+  return paginaLang(pt, lang).split('__V__').join(v);
 };
