@@ -334,7 +334,9 @@ const PROJETOS = [
     num: 'PROJ-01',
     fmt: 'NO AR · DEZ/2026',
     nome: 'Diário Aberto',
-    desc: 'Agente de IA com RAG que responde sobre diários oficiais citando data, página e link. Projeto próprio, em testes. Python, FastAPI, LangGraph, pgvector, TypeScript e AWS.',
+    frase: "Agente de IA com RAG que responde sobre diários oficiais citando data, página e link.",
+    ficha: { problema: "Achar informação em diários oficiais, com a fonte.", papel: "Projeto pessoal, em testes.", resultado: "18 e 19 de 20 fontes certas; 10 de 10 “não encontrei”." },
+    tags: ["Python", "FastAPI", "LangGraph", "pgvector", "TypeScript", "AWS"],
     arte: arteDiario,
     destaque: true,
     siteUrl: URL_DIARIO_SITE,
@@ -344,7 +346,9 @@ const PROJETOS = [
     num: 'PROJ-02',
     fmt: 'EM EQUIPE · ACELLERAI',
     nome: 'Conecta Paraíba',
-    desc: 'Em equipe (jun a nov/2026): canal no WhatsApp que transforma mensagens de cidadãos em pedidos organizados, com painel de mapas e indicadores. Código privado.',
+    frase: "Canal no WhatsApp que transforma mensagens de cidadãos em pedidos organizados.",
+    ficha: { problema: "Organizar os pedidos que cidadãos mandam por mensagem.", papel: "Dev full stack e engenheiro de IA na AcellerAI.", resultado: "" },
+    tags: [],
     arte: arteConecta,
   },
   {
@@ -352,7 +356,9 @@ const PROJETOS = [
     num: 'PROJ-03',
     fmt: 'EM EQUIPE · JUN–AGO/2026',
     nome: 'Vibe Check',
-    desc: 'Em equipe: playlists do Spotify para grupos, com peso igual para cada pessoa. FastAPI, PostgreSQL, React e Ollama.',
+    frase: "Playlists do Spotify para grupos, com peso igual para o gosto de cada pessoa.",
+    ficha: { problema: "Montar playlists de grupo sem favorecer ninguém.", papel: "", resultado: "" },
+    tags: ["FastAPI", "PostgreSQL", "React", "Ollama"],
     arte: arteVibe,
   },
   {
@@ -360,7 +366,9 @@ const PROJETOS = [
     num: 'PROJ-04',
     fmt: 'EM DUPLA · MAR–ABR/2026',
     nome: 'ENEM em dados',
-    desc: 'Em dupla: microdados de 2019 a 2023 com Pandas. Melhor experimento: 71,08%. Treinado em outros anos e testado em 2023: 69,06%.',
+    frase: "Microdados do ENEM de 2019 a 2023, tratados com Pandas.",
+    ficha: { problema: "", papel: "", resultado: "71,08% no melhor experimento; 69,06% treinando em outros anos e testando em 2023." },
+    tags: ["Pandas"],
     arte: arteEnem,
   },
   {
@@ -368,7 +376,9 @@ const PROJETOS = [
     num: 'PROJ-05',
     fmt: 'EM GRUPO',
     nome: 'Música e mente',
-    desc: 'Em grupo: hábitos musicais, bem-estar e letras. 5.726 músicas e 8 medidas por letra. É associação, não causa.',
+    frase: "Hábitos musicais, bem-estar e letras de 5.726 músicas, com 8 medidas por letra.",
+    ficha: { problema: "", papel: "", resultado: "É associação, não causa." },
+    tags: [],
     arte: arteMusica,
   },
   {
@@ -376,7 +386,9 @@ const PROJETOS = [
     num: 'PROJ-06',
     fmt: 'EM GRUPO · FEV–ABR/2026',
     nome: 'Alzheimer em dados',
-    desc: 'Em grupo: 5 modelos em dados OASIS (duas classes: com e sem diagnóstico). Melhor: regressão logística, 97%. Relatório de disciplina.',
+    frase: "Relatório de disciplina: 5 modelos em dados OASIS, com e sem diagnóstico.",
+    ficha: { problema: "", papel: "", resultado: "Melhor modelo: regressão logística, com 97%." },
+    tags: [],
     arte: arteAlzheimer,
   },
   {
@@ -384,7 +396,9 @@ const PROJETOS = [
     num: 'PROJ-07',
     fmt: 'EM DUPLA',
     nome: 'MNIST na mão',
-    desc: 'Em dupla: 3 modelos programados do zero, com 2 características por imagem, para os dígitos 0, 1, 4 e 5.',
+    frase: "3 modelos programados do zero, com 2 características por imagem, para os dígitos 0, 1, 4 e 5.",
+    ficha: { problema: "", papel: "", resultado: "" },
+    tags: [],
     arte: arteMnist,
   },
   {
@@ -392,7 +406,9 @@ const PROJETOS = [
     num: 'PROJ-08',
     fmt: 'EM GRUPO',
     nome: 'Orçamento da Paraíba',
-    desc: 'Em grupo: receitas e despesas públicas da Paraíba de 2014 a 2023.',
+    frase: "Receitas e despesas públicas da Paraíba de 2014 a 2023.",
+    ficha: { problema: "", papel: "", resultado: "" },
+    tags: [],
     arte: arteOrcamento,
   },
   {
@@ -400,10 +416,18 @@ const PROJETOS = [
     num: 'PROJ-09',
     fmt: 'EM DUPLA',
     nome: 'Testes de hipóteses',
-    desc: 'Em dupla: testes estatísticos programados do zero e comparados com SciPy e Statsmodels.',
+    frase: "Testes estatísticos programados do zero e comparados com bibliotecas prontas.",
+    ficha: { problema: "", papel: "", resultado: "" },
+    tags: ["SciPy", "Statsmodels"],
     arte: arteTestes,
   },
 ];
+
+// Ficha de RPG: só as linhas com fato confirmado no fatos.md; as outras ficam de fora.
+const renderFicha = (f) => {
+  const linhas = [['PROBLEMA', f.problema], ['MEU PAPEL', f.papel], ['RESULTADO', f.resultado]].filter(([, v]) => v);
+  return linhas.length ? `<dl class="pcard-ficha">${linhas.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : '';
+};
 
 const renderCartao = (p) => `
 <article class="pcard${p.destaque ? ' pcard-destaque' : ''}">
@@ -413,7 +437,9 @@ const renderCartao = (p) => `
   </div>
   <div class="arte">${p.arte()}</div>
   <h3 class="pcard-tit">${p.nome}</h3>
-  <p class="pcard-desc">${p.desc}</p>
+  <p class="pcard-frase">${p.frase}</p>
+  ${renderFicha(p.ficha)}
+  ${p.tags.length ? `<ul class="pcard-tags" aria-label="Tecnologias">${p.tags.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
   <div class="pcard-acoes">
     ${p.siteUrl ? `<a class="btn-prim" href="${p.siteUrl}" target="_blank" rel="noopener noreferrer">Abrir o site</a>` : ''}
     <a class="${p.siteUrl ? 'btn-sec' : 'btn-prim'}" href="projetos/${p.slug}.html">Ver o passeio</a>

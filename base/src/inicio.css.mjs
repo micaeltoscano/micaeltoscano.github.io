@@ -585,9 +585,9 @@ button{font-family:inherit}
 .pcard-destaque .pcard-num{color:#7FD6B2}
 
 .arte{
-  flex:1;
-  min-height:110px;
-  max-height:185px;
+  flex:1 1 auto;
+  aspect-ratio:394/150;
+  min-height:0;
   border-radius:10px;
   background:#0E1322;
   border:1px solid #202944;
@@ -595,7 +595,7 @@ button{font-family:inherit}
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:6px;
+  padding:4px;
 }
 .arte svg{
   width:100%;
@@ -615,14 +615,27 @@ button{font-family:inherit}
 .pcard-destaque .pcard-tit{
   font-size:25px;
 }
-.pcard-desc{
+.pcard-frase{
   margin:0;
   font-size:13.5px;
   line-height:1.42;
   color:#C5CBE0;
-  flex:1;
-  overflow:hidden;
+  flex-shrink:0;
 }
+/* Ficha de RPG: rótulo em mono à esquerda, texto curto à direita */
+.pcard-ficha{
+  margin:0;
+  display:grid;
+  gap:5px;
+  flex-shrink:0;
+  border-top:1px dashed #2A3552;
+  padding-top:8px;
+}
+.pcard-ficha div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px;align-items:baseline}
+.pcard-ficha dt{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.6px;color:#8FA5FF;white-space:nowrap}
+.pcard-ficha dd{margin:0;font-size:12.5px;line-height:1.3;color:#E8ECF7}
+.pcard-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px;flex-shrink:0}
+.pcard-tags li{font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1;padding:3px 6px;border:1px solid #2A3552;border-radius:6px;color:#A8B0C9;background:#0E1322}
 .pcard-acoes{
   display:flex;
   gap:8px;
@@ -718,9 +731,12 @@ svg *{transform-box:fill-box}
 /* Largura dos cartões pela largura do carrossel: sempre sobra um pedaço do próximo,
    para mostrar que há mais projetos. Até 1300px de carrossel: 2 cartões e ~30% do terceiro; acima: 3 e ~25%. */
 @media (min-width:1100px){
+  /* Cartões com a altura do conteúdo (todos iguais ao mais alto); se faltar altura, a cena encolhe */
+  .carrossel{flex:0 1 auto;align-items:stretch}
+  .pcard{height:auto}
   .projetos{container-type:inline-size}
   .pcard{--w:calc((100cqw - 28px) / 2.45);width:var(--w);min-width:0}
-  .pcard-destaque{width:calc(var(--w) * 1.15)}
+  .pcard-destaque{width:calc(var(--w) * 1.25)}
 }
 @container (min-width:1300px){
   .pcard{--w:calc((100cqw - 42px) / 3.4)}
@@ -741,7 +757,17 @@ svg *{transform-box:fill-box}
   .attr-stack{font-size:12px;line-height:1.25}
   .painel{padding:11px 14px;gap:8px}
   .ltile{height:64px}
-  .pcard{padding:12px;gap:8px}
+  .pcard{padding:12px;gap:7px}
+  .pcard-tit{font-size:20px}
+  .pcard-destaque .pcard-tit{font-size:22px}
+  .pcard-frase{font-size:12.5px;line-height:1.35}
+  .pcard-ficha{padding-top:6px;gap:3px}
+  .pcard-ficha dd{font-size:12px}
+  .btn-prim,.btn-sec{height:36px}
+  /* Abaixo de 750px de altura a página pode rolar um pouco: a cena nunca fica minúscula */
+  .pagina{height:auto;min-height:100vh;overflow:visible}
+  .carrossel{flex:none}
+  .arte{min-height:112px}
 }
 
 /* Responsivo: abaixo de 1100px vira coluna normal com rolagem vertical */
@@ -813,8 +839,9 @@ svg *{transform-box:fill-box}
   }
   .arte{
     flex:none;
-    height:170px;
-    max-height:none;
+    height:auto;
+    min-height:0;
+    aspect-ratio:394/124;
   }
   .pcard-acoes{
     flex-wrap:wrap;
